@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50,
+            "y": 470.97780493349478
+          },
+          "nodeIndex": "Airlines",
+          "nodeLineageTag": "036ec498-41d9-5eb7-80ad-95b4e8860d04",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 334.20390268039148,
+            "y": 681.43776961014225
+          },
+          "nodeIndex": "Cancellation Reason",
+          "nodeLineageTag": "eb0e5d9a-a485-5b3d-8ef1-662517341ec7",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 645.9065270132694,
+            "y": 534.59235102429216
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "9cfeb44b-d0fa-52d2-b2e0-e3216e9f9f39",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1140.9032351779356,
+            "y": 43.378250500441936
+          },
+          "nodeIndex": "Delay Cause",
+          "nodeLineageTag": "45f7cd17-0535-5b37-9493-520e6eaa6c06",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1138.2728964747562,
+            "y": 240.25008488103811
+          },
+          "nodeIndex": "Delay Threshold",
+          "nodeLineageTag": "ca0a3d39-9c47-5125-bd3b-a29c466047e3",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 50.023637996865716,
+            "y": 142.87831548724546
+          },
+          "nodeIndex": "Departure Time",
+          "nodeLineageTag": "6ae97b05-3d19-59f3-aa7a-5c2368c11130",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 350.92207820133518,
+            "y": -50
+          },
+          "nodeIndex": "Destination Airport",
+          "nodeLineageTag": "9b3efc3b-50b9-54c1-868d-653f2b8baafc",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 334.23307163313041,
+            "y": 299.12870671158544
+          },
+          "nodeIndex": "Flights",
+          "nodeLineageTag": "6ea6fc87-5e24-5fe3-854d-1c857e93d74a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1144.8071191172271,
+            "y": 392.58060433045694
+          },
+          "nodeIndex": "Forecast Calendar",
+          "nodeLineageTag": "2f35ed2e-aca7-5206-98b0-11cb4fed843a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1139.9646424226391,
+            "y": 549.01061803711525
+          },
+          "nodeIndex": "Metric",
+          "nodeLineageTag": "f4962e55-7efb-5b29-8371-b52f6e3141d6",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 635.125837626974,
+            "y": 161.78696883427051
+          },
+          "nodeIndex": "Origin Airport",
+          "nodeLineageTag": "73738442-36ce-55bd-a25d-030e85d5ef04",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1144.9188121374179,
+            "y": 703.21972140680464
+          },
+          "nodeIndex": "Top N",
+          "nodeLineageTag": "4177ee92-e612-59fa-a982-b58e144355b3",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 11
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 63.287087723234123,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

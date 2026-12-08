@@ -1,0 +1,16 @@
+digraph Model { graph [bgcolor="white",rankdir=TB,pad=0.2,nodesep=0.22,ranksep=0.55,splines=polyline]; node [shape=plain,fontname="DejaVu Sans",fontsize=11]; edge [color="#64748B",fontname="DejaVu Sans",fontsize=10,arrowsize=0.7];
+F [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#CBD5E1"><TR><TD BGCOLOR="#2563EB"><FONT COLOR="white"><B>Flights • FACT</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">27 columns | 544,003 rows</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">FK Airline Code | Origin | Destination</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">FK Flight Date | Dep Hour</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">FK Cancellation Reason Key</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">Flight Number | Route | Flight Status</TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">Delay minutes | QA flags</TD></TR></TABLE>>];
+A [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#CBD5E1"><TR><TD BGCOLOR="#0B132B"><FONT COLOR="white"><B>Airlines</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">Key: Airline Code</TD></TR></TABLE>>];
+O [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#CBD5E1"><TR><TD BGCOLOR="#0B132B"><FONT COLOR="white"><B>Origin Airport</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">Key: Airport Code</TD></TR></TABLE>>];
+D [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#CBD5E1"><TR><TD BGCOLOR="#0B132B"><FONT COLOR="white"><B>Destination Airport</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">Key: Dest Airport Code</TD></TR></TABLE>>];
+T [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#CBD5E1"><TR><TD BGCOLOR="#0B132B"><FONT COLOR="white"><B>Date</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">Key: Date</TD></TR></TABLE>>];
+H [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#CBD5E1"><TR><TD BGCOLOR="#0B132B"><FONT COLOR="white"><B>Departure Time</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">Key: Hour</TD></TR></TABLE>>];
+C [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7" COLOR="#CBD5E1"><TR><TD BGCOLOR="#0B132B"><FONT COLOR="white"><B>Cancellation Reason</B></FONT></TD></TR><TR><TD ALIGN="LEFT" BGCOLOR="#F8FAFC">Key: Code</TD></TR></TABLE>>];
+{rank=same; A; O; D;} {rank=same; T; H; C;}
+A -> F [dir=both,arrowtail=tee,arrowhead=crow];
+O -> F [dir=both,arrowtail=tee,arrowhead=crow];
+D -> F [dir=both,arrowtail=tee,arrowhead=crow];
+F -> T [dir=both,arrowtail=crow,arrowhead=tee];
+F -> H [dir=both,arrowtail=crow,arrowhead=tee];
+F -> C [dir=both,arrowtail=crow,arrowhead=tee];
+}

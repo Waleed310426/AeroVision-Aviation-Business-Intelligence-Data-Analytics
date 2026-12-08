@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Airport maps",
+  "name": "ecfc948afade4c1b2897",
+  "options": {
+    "targetVisualNames": [
+      "e536418ce54a356194ff",
+      "cac22c64729bc793cb48",
+      "f92585c5866d7f4541b9",
+      "18757f511b50027b86ba"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "d755c6d2283757dfd52b",
+    "sections": {
+      "d755c6d2283757dfd52b": {
+        "visualContainers": {
+          "e536418ce54a356194ff": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "cac22c64729bc793cb48": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "f92585c5866d7f4541b9": {
+            "singleVisual": {}
+          },
+          "18757f511b50027b86ba": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

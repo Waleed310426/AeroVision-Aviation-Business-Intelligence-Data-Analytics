@@ -1,0 +1,50 @@
+{
+  "name": "AEROVISION | Aviation Intelligence",
+  "dataColors": [
+    "#2563EB",
+    "#0891B2",
+    "#0F766E",
+    "#7C3AED",
+    "#D97706",
+    "#475569",
+    "#DC2626",
+    "#0B132B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#0B132B",
+  "tableAccent": "#2563EB",
+  "good": "#10B981",
+  "neutral": "#F59E0B",
+  "bad": "#EF4444",
+  "maximum": "#2563EB",
+  "center": "#C7D2FE",
+  "minimum": "#EFF6FF",
+  "null": "#94A3B8",
+  "firstLevelElements": "#0B132B",
+  "secondLevelElements": "#475569",
+  "thirdLevelElements": "#E2E8F0",
+  "fourthLevelElements": "#94A3B8",
+  "secondaryBackground": "#F8FAFC",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI",
+      "fontSize": 32,
+      "color": "#0B132B"
+    },
+    "title": {
+      "fontFace": "Segoe UI",
+      "fontSize": 14,
+      "color": "#0B132B"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 13,
+      "color": "#0B132B"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#475569"
+    }
+  }
+}

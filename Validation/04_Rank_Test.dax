@@ -1,0 +1,3 @@
+EVALUATE
+SUMMARIZECOLUMNS(Airlines[Airline Name], "Metric", [Selected Metric Value], "Rank", [Airline Metric Rank], "Top N", [Airline Top N Flag])
+ORDER BY [Rank]

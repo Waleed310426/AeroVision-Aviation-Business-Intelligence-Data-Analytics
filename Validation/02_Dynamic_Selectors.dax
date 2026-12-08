@@ -1,0 +1,10 @@
+// Run after Refresh; compare threshold 15 with Delayed Flights and dynamic rates.
+EVALUATE
+SUMMARIZECOLUMNS('Delay Threshold'[Threshold (min)], "Flights", [Flights Above Threshold], "Rate", [Dynamic Delay Rate])
+ORDER BY 'Delay Threshold'[Threshold (min)]
+
+EVALUATE
+SUMMARIZECOLUMNS('Metric'[Metric], "Value", [Selected Metric Value])
+
+EVALUATE
+SUMMARIZECOLUMNS('Delay Cause'[Delay Cause], "Minutes", [Selected Delay Cause Minutes], "Share", [Selected Delay Cause Share])

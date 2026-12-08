@@ -1,0 +1,5 @@
+OTP Display Color =
+VAR v = [On-Time Performance] RETURN IF(ISBLANK(v), "#64748B", IF(v >= 0.8, "#047857", IF(v >= 0.7, "#B45309", "#B91C1C")))
+
+Cancellation Display Color =
+VAR v = [Cancellation Rate] RETURN IF(ISBLANK(v), "#64748B", IF(v <= 0.02, "#047857", IF(v <= 0.05, "#B45309", "#B91C1C")))

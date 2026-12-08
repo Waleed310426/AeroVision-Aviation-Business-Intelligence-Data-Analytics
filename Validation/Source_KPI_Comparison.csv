@@ -1,0 +1,74 @@
+﻿Measure,Prior reference,Independent recomputation,Tolerance,Result
+Total Flights,544003.0,544003,0.0,PASS
+Known Departure Delay Flights,518774.0,518774,0.0,PASS
+Departure Delayed Flights,107297.0,107297,0.0,PASS
+Completed Flights,517222.0,517222,0.0,PASS
+Early Arrivals,328335.0,328335,0.0,PASS
+Exactly On-Time Arrivals,8152.0,8152,0.0,PASS
+Positive Arrival Delay Minutes,8606850.0,8606850.0,0.0,PASS
+Severely Delayed Flights,39181.0,39181,0.0,PASS
+On-Time Flights,409747.0,409747,0.0,PASS
+Diverted Flights,1146.0,1146,0.0,PASS
+Cancelled Flights,25635.0,25635,0.0,PASS
+Overlapping Status Rows,0.0,0,0.0,PASS
+Missing Cancellation Reason Rows,0.0,0,0.0,PASS
+Weather Cancellations,22463.0,22463,0.0,PASS
+Carrier Cancellations,2246.0,2246,0.0,PASS
+NAS Cancellations,879.0,879,0.0,PASS
+Security Cancellations,47.0,47,0.0,PASS
+Missing Tail Numbers,4638.0,4638,0.0,PASS
+Delayed Flights,107475.0,107475,0.0,PASS
+Total Delayed Arrival Minutes,8127392.0,8127392.0,0.0,PASS
+Missing Delay Cause Rows,0.0,0,0.0,PASS
+Delay Cause Mismatch Rows,0.0,0,0.0,PASS
+NAS Delay Minutes,1465808.0,1465808.0,0.0,PASS
+Security Delay Minutes,11479.0,11479.0,0.0,PASS
+Carrier Delay Minutes,3031178.0,3031178.0,0.0,PASS
+Late Aircraft Delay Minutes,2842019.0,2842019.0,0.0,PASS
+Weather Delay Minutes,776908.0,776908.0,0.0,PASS
+Unknown Flights,0.0,0,0.0,PASS
+Missing Completed Arrival Delay Rows,0.0,0,0.0,PASS
+Active Airlines,13.0,13,0.0,PASS
+Active Origin Airports,341.0,341,0.0,PASS
+Active Destination Airports,342.0,342,0.0,PASS
+Unique Routes,5812.0,5812,0.0,PASS
+Active Flight Days,31.0,31,0.0,PASS
+Active Aircraft,5702.0,5702,0.0,PASS
+Average Arrival Delay,6.4103595748,6.410359574805403,1e-05,PASS
+Average Departure Delay,13.0965352928,13.096535292825006,1e-05,PASS
+Average Air Time,118.1234943603,118.12349436025536,1e-05,PASS
+Average Taxi Out,19.4029447162,19.402944716174723,1e-05,PASS
+Average Taxi In,8.7885519091,8.78855190914091,1e-05,PASS
+Average Scheduled Distance,846.6484872326,846.6484872326072,1e-05,PASS
+Average Delay - Delayed Flights,75.6212328448,75.62123284484764,1e-05,PASS
+Median Arrival Delay,-7.0,-7.0,1e-05,PASS
+P90 Arrival Delay,44.0,44.0,1e-05,PASS
+P95 Arrival Delay,86.0,86.0,1e-05,PASS
+Total Scheduled Distance,460579317.0,460579317.0,0.0,PASS
+Total Air Time Hours,1018267.8333333334,1018267.8333333334,1e-05,PASS
+Total Attributed Delay Minutes,8127392.0,8127392.0,0.0,PASS
+Delay Attribution Reconciliation,0.0,0,0.0,PASS
+Status Reconciliation,0.0,0,0.0,PASS
+On-Time Performance,0.7922072147,0.7922072146969773,1e-05,PASS
+Arrival Delay Rate,0.2077927853,0.2077927853030227,1e-05,PASS
+Flight Completion Rate,0.9507704921,0.9507704920744923,1e-05,PASS
+Cancellation Rate,0.0471229019,0.047122901895761606,1e-05,PASS
+Diversion Rate,0.002106606,0.0021066060297461595,1e-05,PASS
+Departure Delay Rate,0.2068280215,0.20682802145057386,1e-05,PASS
+Severe Delay Rate,0.0757527715,0.0757527715371736,1e-05,PASS
+Weather Cancellation Share,0.8762629218,0.8762629217866199,1e-05,PASS
+Missing Tail Number Rate,0.0085256883,0.008525688277454353,1e-05,PASS
+Average Daily Flights,17548.4838709677,17548.483870967742,1e-05,PASS
+Flights MTD,544003.0,544003,0.0,PASS
+Selected Delay Threshold,15.0,15,0.0,PASS
+Flights Above Threshold,107475.0,107475,0.0,PASS
+Dynamic Delay Rate,0.2077927853,0.2077927853030227,1e-05,PASS
+Selected Top N,10.0,10,0.0,PASS
+Selected Metric Value,544003.0,544003,0.0,PASS
+Selected Delay Cause Minutes,8127392.0,8127392.0,0.0,PASS
+Selected Delay Cause Share,1.0,1,0.0,PASS
+Cancellation Reason Share,1.0,1,0.0,PASS
+Flights Rolling 7 Days,121278.0,121278,0.0,PASS
+Rolling 7-Day Average Flights,17325.4285714286,17325.428571428572,1e-05,PASS
+Weekend Flights,155225.0,155225,0.0,PASS
+Weekday Flights,388778.0,388778,0.0,PASS

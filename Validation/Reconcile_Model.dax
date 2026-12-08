@@ -1,0 +1,20 @@
+EVALUATE
+ROW(
+    "Total Flights", [Total Flights],
+    "On-Time Flights", [On-Time Flights],
+    "Delayed Flights", [Delayed Flights],
+    "Cancelled Flights", [Cancelled Flights],
+    "Diverted Flights", [Diverted Flights],
+    "Unknown Flights", [Unknown Flights],
+    "Completed Flights", [Completed Flights],
+    "On-Time Performance", [On-Time Performance],
+    "Status Reconciliation", [Status Reconciliation],
+    "Average Arrival Delay", [Average Arrival Delay],
+    "Average Departure Delay", [Average Departure Delay]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(Flights[Flight Status], "Flights", [Total Flights])
+
+EVALUATE
+SUMMARIZECOLUMNS(Airlines[Airline Code], "Flights", [Total Flights])

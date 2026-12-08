@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AEROVISION"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "385cb311-52ce-4cd5-be49-5a458f7d4e74"
+  }
+}

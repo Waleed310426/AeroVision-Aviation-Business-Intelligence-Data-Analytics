@@ -1,0 +1,116 @@
+﻿Measure,Folder,Format,Description,DAX,Dynamic Format DAX
+Total Flights,01 Flight Operations,"#,0",One row per scheduled flight in the source.,COUNTROWS(Flights),
+On-Time Flights,01 Flight Operations,"#,0",On-Time Flights,"COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Flight Status] = ""On-time"")), 0)",
+Delayed Flights,01 Flight Operations,"#,0",Delayed Flights,"COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Flight Status] = ""Delayed"")), 0)",
+Cancelled Flights,01 Flight Operations,"#,0",Cancelled Flights,"COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Flight Status] = ""Cancelled"")), 0)",
+Diverted Flights,01 Flight Operations,"#,0",Diverted Flights,"COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Flight Status] = ""Diverted"")), 0)",
+Unknown Flights,01 Flight Operations,"#,0",Unknown Flights,"COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Flight Status] = ""Unknown"")), 0)",
+Completed Flights,01 Flight Operations,"#,0",Completed flights with known arrival delay; excludes cancelled and diverted flights.,[On-Time Flights] + [Delayed Flights],
+On-Time Performance,01 Flight Operations,0.00%,"Arrival less than 15 minutes late, among completed flights with known arrival delay.","DIVIDE([On-Time Flights], [Completed Flights])",
+Status Reconciliation,08 Data Quality,"#,0",Expected zero; checks status counts against total rows.,[Total Flights] - [On-Time Flights] - [Delayed Flights] - [Cancelled Flights] - [Diverted Flights] - [Unknown Flights],
+Average Arrival Delay,02 Delay & Punctuality,"0.00 ""min""",Signed delay in minutes; nulls excluded.,AVERAGE(Flights[Arr Delay]),
+Average Departure Delay,02 Delay & Punctuality,"0.00 ""min""",Signed delay across all nonblank departure-delay values.,AVERAGE(Flights[Dep Delay]),
+Flight Completion Rate,01 Flight Operations,0.00%,Completed flights with recorded arrival delay / all scheduled flights.,"DIVIDE([Completed Flights], [Total Flights])",
+Cancellation Rate,01 Flight Operations,0.00%,Cancelled flights / all scheduled flights.,"DIVIDE([Cancelled Flights], [Total Flights])",
+Diversion Rate,01 Flight Operations,0.00%,Diverted flights / all scheduled flights.,"DIVIDE([Diverted Flights], [Total Flights])",
+Active Airlines,01 Flight Operations,"#,0",Carriers with flight records in current context.,DISTINCTCOUNT(Flights[Airline Code]),
+Active Origin Airports,01 Flight Operations,"#,0",Unique departure airports represented in flight records.,DISTINCTCOUNT(Flights[Origin]),
+Active Destination Airports,01 Flight Operations,"#,0",Unique arrival airports represented in flight records.,DISTINCTCOUNT(Flights[Destination]),
+Unique Routes,01 Flight Operations,"#,0",Unique directed origin–destination pairs.,DISTINCTCOUNT(Flights[Route]),
+Active Aircraft,01 Flight Operations,"#,0",Distinct nonblank aircraft registration numbers.,DISTINCTCOUNTNOBLANK(Flights[Tail Number]),
+Active Flight Days,01 Flight Operations,"#,0",Days with at least one flight record.,DISTINCTCOUNT(Flights[Flight Date]),
+Average Daily Flights,01 Flight Operations,0.00,"Flights per selected calendar day, including zero-flight days.","DIVIDE([Total Flights], COUNTROWS(VALUES('Date'[Date])))",
+Average Air Time,01 Flight Operations,"0.00 ""min""",Mean recorded airborne minutes; blanks excluded.,AVERAGE(Flights[Air Time]),
+Total Air Time Hours,01 Flight Operations,"0.00 ""h""",Recorded airborne minutes converted to hours.,"DIVIDE(SUM(Flights[Air Time]), 60)",
+Average Taxi Out,01 Flight Operations,"0.00 ""min""",Average recorded outbound taxi minutes.,AVERAGE(Flights[Taxi Out]),
+Average Taxi In,01 Flight Operations,"0.00 ""min""",Average recorded inbound taxi minutes.,AVERAGE(Flights[Taxi In]),
+Total Scheduled Distance,01 Flight Operations,"#,0 ""mi""","Sum of source route distance across scheduled flights, including cancellations; not flown distance.",SUM(Flights[Distance]),
+Average Scheduled Distance,01 Flight Operations,"0.00 ""mi""",Mean scheduled route distance (miles).,AVERAGE(Flights[Distance]),
+Arrival Delay Rate,02 Delay & Punctuality,0.00%,Arrival delay >=15 minutes / completed flights with known arrival delay.,"DIVIDE([Delayed Flights], [Completed Flights])",
+Early Arrivals,02 Delay & Punctuality,"#,0",Completed flights with negative arrival delay.,"COALESCE(CALCULATE([Completed Flights], KEEPFILTERS(Flights[Arr Delay] < 0)), 0)",
+Exactly On-Time Arrivals,02 Delay & Punctuality,"#,0",Completed flights arriving exactly at scheduled time; strict equality excludes blank.,"COALESCE(CALCULATE([Completed Flights], KEEPFILTERS(Flights[Arr Delay] == 0)), 0)",
+Average Delay - Delayed Flights,02 Delay & Punctuality,"0.00 ""min""",Average arrival delay among flights delayed 15+ minutes.,"CALCULATE([Average Arrival Delay], KEEPFILTERS(Flights[Flight Status] = ""Delayed""))",
+Total Delayed Arrival Minutes,02 Delay & Punctuality,"#,0 ""min""",Sum of arrival delay for completed flights delayed at least 15 minutes.,"COALESCE(CALCULATE(SUM(Flights[Arr Delay]), KEEPFILTERS(Flights[Flight Status] = ""Delayed"")), 0)",
+Positive Arrival Delay Minutes,02 Delay & Punctuality,"#,0 ""min""",Sum of strictly positive arrival delay across completed flights.,"COALESCE(CALCULATE(SUM(Flights[Arr Delay]), KEEPFILTERS(Flights[Arr Delay] > 0), KEEPFILTERS(Flights[Flight Status] IN {""On-time"", ""Delayed""})), 0)",
+Known Departure Delay Flights,02 Delay & Punctuality,"#,0","Flights with a recorded departure-delay value, including diverted or cancelled if recorded.",COUNT(Flights[Dep Delay]),
+Departure Delayed Flights,02 Delay & Punctuality,"#,0",Flights with recorded departure delay at least 15 minutes.,"COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Dep Delay] >= 15)), 0)",
+Departure Delay Rate,02 Delay & Punctuality,0.00%,Departure delays >=15 minutes / flights with known departure delay.,"DIVIDE([Departure Delayed Flights], [Known Departure Delay Flights])",
+Severely Delayed Flights,02 Delay & Punctuality,"#,0",Completed flights with arrival delay >=60 minutes.,"COALESCE(CALCULATE([Completed Flights], KEEPFILTERS(Flights[Arr Delay] >= 60)), 0)",
+Severe Delay Rate,02 Delay & Punctuality,0.00%,Completed flights delayed >=60 minutes / all completed flights.,"DIVIDE([Severely Delayed Flights], [Completed Flights])",
+Median Arrival Delay,02 Delay & Punctuality,"0.00 ""min""",Median signed arrival delay; blank values excluded.,MEDIAN(Flights[Arr Delay]),
+P90 Arrival Delay,02 Delay & Punctuality,"0.00 ""min""",90th percentile of recorded signed arrival delay.,"PERCENTILE.INC(Flights[Arr Delay], 0.90)",
+P95 Arrival Delay,02 Delay & Punctuality,"0.00 ""min""",95th percentile of recorded signed arrival delay.,"PERCENTILE.INC(Flights[Arr Delay], 0.95)",
+Carrier Delay Minutes,03 Delay Causes,"#,0 ""min""",Attributed Carrier minutes for flights delayed 15+ minutes.,"COALESCE(CALCULATE(SUM(Flights[Carrier Delay]), KEEPFILTERS(Flights[Flight Status] = ""Delayed"")), 0)",
+Late Aircraft Delay Minutes,03 Delay Causes,"#,0 ""min""",Attributed Late Aircraft minutes for flights delayed 15+ minutes.,"COALESCE(CALCULATE(SUM(Flights[Late Aircraft Delay]), KEEPFILTERS(Flights[Flight Status] = ""Delayed"")), 0)",
+NAS Delay Minutes,03 Delay Causes,"#,0 ""min""",Attributed NAS minutes for flights delayed 15+ minutes.,"COALESCE(CALCULATE(SUM(Flights[NAS Delay]), KEEPFILTERS(Flights[Flight Status] = ""Delayed"")), 0)",
+Weather Delay Minutes,03 Delay Causes,"#,0 ""min""",Attributed Weather minutes for flights delayed 15+ minutes.,"COALESCE(CALCULATE(SUM(Flights[Weather Delay]), KEEPFILTERS(Flights[Flight Status] = ""Delayed"")), 0)",
+Security Delay Minutes,03 Delay Causes,"#,0 ""min""",Attributed Security minutes for flights delayed 15+ minutes.,"COALESCE(CALCULATE(SUM(Flights[Security Delay]), KEEPFILTERS(Flights[Flight Status] = ""Delayed"")), 0)",
+Total Attributed Delay Minutes,03 Delay Causes,"#,0 ""min""",Sum of five recorded cause columns for delayed flights.,[Carrier Delay Minutes] + [Late Aircraft Delay Minutes] + [NAS Delay Minutes] + [Weather Delay Minutes] + [Security Delay Minutes],
+Selected Delay Cause Minutes,03 Delay Causes,"#,0 ""min""",Supports single or multi-select; no selection means all five causes.,"SUMX(VALUES('Delay Cause'[Cause No]), SWITCH('Delay Cause'[Cause No], 1, [Carrier Delay Minutes], 2, [Late Aircraft Delay Minutes], 3, [NAS Delay Minutes], 4, [Weather Delay Minutes], 5, [Security Delay Minutes]))",
+Selected Delay Cause Share,03 Delay Causes,0.00%,"Share of attributed minutes, not share of flights.","DIVIDE([Selected Delay Cause Minutes], [Total Attributed Delay Minutes])",
+Delay Attribution Reconciliation,03 Delay Causes,"#,0",Expected zero when all delayed arrival minutes are attributed.,[Total Delayed Arrival Minutes] - [Total Attributed Delay Minutes],
+Weather Cancellations,04 Cancellations,"#,0",Cancelled flights with weather code B.,"CALCULATE([Cancelled Flights], KEEPFILTERS('Cancellation Reason'[Code] = ""B""))",
+Carrier Cancellations,04 Cancellations,"#,0",Cancelled flights with carrier code A.,"CALCULATE([Cancelled Flights], KEEPFILTERS('Cancellation Reason'[Code] = ""A""))",
+NAS Cancellations,04 Cancellations,"#,0",Cancelled flights with air system code C.,"CALCULATE([Cancelled Flights], KEEPFILTERS('Cancellation Reason'[Code] = ""C""))",
+Security Cancellations,04 Cancellations,"#,0",Cancelled flights with security code D.,"CALCULATE([Cancelled Flights], KEEPFILTERS('Cancellation Reason'[Code] = ""D""))",
+Weather Cancellation Share,04 Cancellations,0.00%,Weather cancellations / all cancelled flights for the remaining filters.,"DIVIDE([Weather Cancellations], CALCULATE([Cancelled Flights], REMOVEFILTERS('Cancellation Reason')))",
+Cancellation Reason Share,04 Cancellations,0.00%,Current reason share of cancellations; use reason as axis.,"DIVIDE([Cancelled Flights], CALCULATE([Cancelled Flights], REMOVEFILTERS('Cancellation Reason')))",
+Flights MTD,05 Time Intelligence,"#,0",Month to date ending at latest selected date; January coverage only.,"VAR d = MAX('Date'[Date])
+RETURN IF(NOT ISBLANK(d), CALCULATE([Total Flights], FILTER(ALL('Date'), 'Date'[Date] >= DATE(YEAR(d), MONTH(d), 1) && 'Date'[Date] <= d)))",
+Previous Day Flights,05 Time Intelligence,"#,0",Previous calendar day; blank for multi-date context or unavailable prior day.,"VAR d = SELECTEDVALUE('Date'[Date])
+VAR prior = d - 1
+RETURN IF(NOT ISBLANK(d) && CONTAINS(ALL('Date'), 'Date'[Date], prior), CALCULATE([Total Flights], FILTER(ALL('Date'), 'Date'[Date] = prior)))",
+Daily Flight Change,05 Time Intelligence,"#,0",Difference vs previous available calendar day; single-day context only.,"VAR p = [Previous Day Flights]
+RETURN IF(NOT ISBLANK(p), [Total Flights] - p)",
+Daily Flight Change %,05 Time Intelligence,0.00%,Percentage change relative to previous day; no January 1 comparison.,"DIVIDE([Daily Flight Change], [Previous Day Flights])",
+Flights Rolling 7 Days,05 Time Intelligence,"#,0",Trailing seven complete calendar dates; blank for first six days.,"VAR d = MAX('Date'[Date])
+VAR trailingDates = FILTER(ALL('Date'), 'Date'[Date] >= d - 6 && 'Date'[Date] <= d)
+RETURN IF(NOT ISBLANK(d) && COUNTROWS(trailingDates) = 7, CALCULATE([Total Flights], trailingDates))",
+Rolling 7-Day Average Flights,05 Time Intelligence,0.00,Trailing seven-day mean; requires seven source calendar days.,"DIVIDE([Flights Rolling 7 Days], 7)",
+Rolling 7-Day OTP,05 Time Intelligence,0.00%,"Weighted OTP for trailing seven dates, not an average of daily percentages.","VAR d = MAX('Date'[Date])
+VAR trailingDates = FILTER(ALL('Date'), 'Date'[Date] >= d - 6 && 'Date'[Date] <= d)
+RETURN IF(NOT ISBLANK(d) && COUNTROWS(trailingDates) = 7, CALCULATE([On-Time Performance], trailingDates))",
+Weekday Flights,05 Time Intelligence,"#,0",Flights on Monday–Friday.,"CALCULATE([Total Flights], KEEPFILTERS('Date'[Day Type] = ""Weekday""))",
+Weekend Flights,05 Time Intelligence,"#,0",Flights on Saturday–Sunday.,"CALCULATE([Total Flights], KEEPFILTERS('Date'[Day Type] = ""Weekend""))",
+Selected Delay Threshold,06 Dynamic Analytics,"#,0",Arrival delay threshold; defaults to 15 for none/multiple choices.,"SELECTEDVALUE('Delay Threshold'[Threshold (min)], 15)",
+Flights Above Threshold,06 Dynamic Analytics,"#,0",Completed flights with arrival delay >= selected threshold (inclusive).,"VAR t = [Selected Delay Threshold]
+RETURN COALESCE(CALCULATE([Completed Flights], KEEPFILTERS(Flights[Arr Delay] >= t)), 0)",
+Dynamic Delay Rate,06 Dynamic Analytics,0.00%,Threshold-based delayed share of completed flights.,"DIVIDE([Flights Above Threshold], [Completed Flights])",
+Selected Top N,06 Dynamic Analytics,"#,0",Ranking limit; defaults to 10 for none/multiple choices.,"SELECTEDVALUE('Top N'[Top N], 10)",
+Selected Metric Name,06 Dynamic Analytics,,Current metric label; default Flights.,"SELECTEDVALUE('Metric'[Metric], ""Flights"")",
+Selected Metric Value,06 Dynamic Analytics,"#,0",Numeric selector for four workbook metrics; use a single-select Metric slicer.,"SWITCH(SELECTEDVALUE('Metric'[Metric No], 1), 1, [Total Flights], 2, [On-Time Performance], 3, [Average Arrival Delay], 4, [Cancellation Rate], [Total Flights])","SWITCH(SELECTEDVALUE('Metric'[Metric No], 1), 2, ""0.00%"", 3, ""0.00"", 4, ""0.00%"", ""#,0"")"
+Dynamic Chart Title,06 Dynamic Analytics,,Optional visual title; use with dynamic ranked visual.,"[Selected Metric Name] & "" | Top "" & FORMAT([Selected Top N], ""0"")",
+Delay Threshold Title,06 Dynamic Analytics,,"Dynamic threshold title, inclusive.","""Arrival delay ≥ "" & FORMAT([Selected Delay Threshold], ""0"") & "" min""",
+Airline Metric Rank,07 Ranking,"#,0","Descending dense rank within visible selection. High delay/cancellation means worse, not better. Use exact axis 'Airlines'[Airline Name]. Ties can exceed Top N.","VAR currentValue = [Selected Metric Value]
+RETURN IF(ISINSCOPE('Airlines'[Airline Name]) && [Total Flights] > 0 && NOT ISBLANK(currentValue), RANKX(FILTER(ALLSELECTED('Airlines'[Airline Name]), [Total Flights] > 0 && NOT ISBLANK([Selected Metric Value])), [Selected Metric Value], currentValue, DESC, DENSE))",
+Airline Top N Flag,07 Ranking,"#,0",Visual-level filter = 1; includes ties.,"VAR r = [Airline Metric Rank]
+RETURN IF(NOT ISBLANK(r) && r <= [Selected Top N], 1, 0)",
+Origin Airport Metric Rank,07 Ranking,"#,0","Descending dense rank within visible selection. High delay/cancellation means worse, not better. Use exact axis 'Origin Airport'[Airport Code]. Ties can exceed Top N.","VAR currentValue = [Selected Metric Value]
+RETURN IF(ISINSCOPE('Origin Airport'[Airport Code]) && [Total Flights] > 0 && NOT ISBLANK(currentValue), RANKX(FILTER(ALLSELECTED('Origin Airport'[Airport Code]), [Total Flights] > 0 && NOT ISBLANK([Selected Metric Value])), [Selected Metric Value], currentValue, DESC, DENSE))",
+Origin Airport Top N Flag,07 Ranking,"#,0",Visual-level filter = 1; includes ties.,"VAR r = [Origin Airport Metric Rank]
+RETURN IF(NOT ISBLANK(r) && r <= [Selected Top N], 1, 0)",
+Route Metric Rank,07 Ranking,"#,0","Descending dense rank within visible selection. High delay/cancellation means worse, not better. Use exact axis 'Flights'[Route]. Ties can exceed Top N.","VAR currentValue = [Selected Metric Value]
+RETURN IF(ISINSCOPE('Flights'[Route]) && [Total Flights] > 0 && NOT ISBLANK(currentValue), RANKX(FILTER(ALLSELECTED('Flights'[Route]), [Total Flights] > 0 && NOT ISBLANK([Selected Metric Value])), [Selected Metric Value], currentValue, DESC, DENSE))",
+Route Top N Flag,07 Ranking,"#,0",Visual-level filter = 1; includes ties.,"VAR r = [Route Metric Rank]
+RETURN IF(NOT ISBLANK(r) && r <= [Selected Top N], 1, 0)",
+Missing Tail Numbers,08 Data Quality,"#,0","Missing registrations; informational, not automatically an error.","COALESCE(CALCULATE([Total Flights], KEEPFILTERS(ISBLANK(Flights[Tail Number]))), 0)",
+Missing Completed Arrival Delay Rows,08 Data Quality,"#,0","Noncancelled, nondiverted flights without arrival delay; expected zero.","COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Cancelled] = 0), KEEPFILTERS(Flights[Diverted] = 0), KEEPFILTERS(ISBLANK(Flights[Arr Delay]))), 0)",
+Missing Cancellation Reason Rows,08 Data Quality,"#,0",Cancelled flights missing a source cancellation code.,"COALESCE(CALCULATE([Cancelled Flights], KEEPFILTERS(ISBLANK(Flights[Cancellation Code]))), 0)",
+Overlapping Status Rows,08 Data Quality,"#,0",Flights both cancelled and diverted; expected zero.,"COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Cancelled] = 1), KEEPFILTERS(Flights[Diverted] = 1)), 0)",
+Missing Delay Cause Rows,08 Data Quality,"#,0",Delayed flights with any missing cause column. Phase 07: uses hidden import QA flag.,"COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[QA Missing Delay Cause] = TRUE())), 0)",
+Delay Cause Mismatch Rows,08 Data Quality,"#,0",Delayed rows with attribution sum not equal to arrival delay. Phase 07: uses hidden import QA flag.,"COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[QA Delay Cause Mismatch] = TRUE())), 0)",
+Missing Tail Number Rate,08 Data Quality,0.00%,Share of rows missing aircraft identifier; informational.,"DIVIDE([Missing Tail Numbers], [Total Flights])",
+Forecast Chart Actual,09 Experimental Forecast,"#,0",Actual flights for a single forecast-axis date only; future dates blank. Ignores Date slicer.,"VAR d = SELECTEDVALUE('Forecast Calendar'[Date])
+RETURN IF(NOT ISBLANK(d) && CONTAINS(ALL('Date'), 'Date'[Date], d), CALCULATE([Total Flights], REMOVEFILTERS('Date'), TREATAS({d}, 'Date'[Date])))",
+Forecast Weekday Baseline,09 Experimental Forecast,0.00,Illustrative future baseline: mean January daily flight counts for matching weekday. Ignores Date slicer; not a validated forecast.,"VAR d = SELECTEDVALUE('Forecast Calendar'[Date])
+VAR lastActual = MAXX(ALL('Date'), 'Date'[Date])
+VAR training = FILTER(ALL('Date'), WEEKDAY('Date'[Date], 2) = WEEKDAY(d, 2))
+RETURN IF(NOT ISBLANK(d) && d > lastActual, AVERAGEX(training, VAR trainingDate = 'Date'[Date] RETURN COALESCE(CALCULATE([Total Flights], REMOVEFILTERS('Date'), TREATAS({trainingDate}, 'Date'[Date])), 0)))",
+Origin Top 15 Flights,10 Report Visual Helpers,"#,0",Report-specific display measure.,"VAR r = RANKX(ALLSELECTED('Origin Airport'[Airport Code]), [Total Flights], , DESC, DENSE) RETURN IF([Total Flights] > 0 && r <= 15, [Total Flights])",
+Destination Top 15 Flights,10 Report Visual Helpers,"#,0",Report-specific display measure.,"VAR r = RANKX(ALLSELECTED('Destination Airport'[Dest Airport Code]), [Total Flights], , DESC, DENSE) RETURN IF([Total Flights] > 0 && r <= 15, [Total Flights])",
+Route Top 15 Flights,10 Report Visual Helpers,"#,0",Report-specific display measure.,"VAR r = RANKX(ALLSELECTED('Flights'[Route]), [Total Flights], , DESC, DENSE) RETURN IF([Total Flights] > 0 && r <= 15, [Total Flights])",
+Airline Top N Metric,10 Report Visual Helpers,"#,0",Report-specific display measure.,"IF([Airline Top N Flag] = 1, [Selected Metric Value])","SWITCH(SELECTEDVALUE('Metric'[Metric No], 1), 2, ""0.00%"", 3, ""0.00"", 4, ""0.00%"", ""#,0"")"
+Origin Top N Metric,10 Report Visual Helpers,"#,0",Report-specific display measure.,"IF([Origin Airport Top N Flag] = 1, [Selected Metric Value])","SWITCH(SELECTEDVALUE('Metric'[Metric No], 1), 2, ""0.00%"", 3, ""0.00"", 4, ""0.00%"", ""#,0"")"
+Route Top N Metric,10 Report Visual Helpers,"#,0",Report-specific display measure.,"IF([Route Top N Flag] = 1, [Selected Metric Value])","SWITCH(SELECTEDVALUE('Metric'[Metric No], 1), 2, ""0.00%"", 3, ""0.00"", 4, ""0.00%"", ""#,0"")"
+OTP Display Color,10 Visual Formatting,,"Illustrative design bands: >=80% green, >=70% amber, otherwise red; not official targets.","VAR v = [On-Time Performance] RETURN IF(ISBLANK(v), ""#64748B"", IF(v >= 0.8, ""#047857"", IF(v >= 0.7, ""#B45309"", ""#B91C1C"")))",
+Cancellation Display Color,10 Visual Formatting,,"Illustrative design bands: <=2% green, <=5% amber, otherwise red; not official targets.","VAR v = [Cancellation Rate] RETURN IF(ISBLANK(v), ""#64748B"", IF(v <= 0.02, ""#047857"", IF(v <= 0.05, ""#B45309"", ""#B91C1C"")))",

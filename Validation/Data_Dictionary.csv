@@ -1,0 +1,73 @@
+﻿Table,Column,Model Type,Table Role,Key Role,Source Nulls,Definition
+Flights,Flight Date,date,Fact,FK + Business key part,0,Scheduled flight date; join to Date.
+Flights,Airline Code,text,Fact,FK + Business key part,0,Operating airline code.
+Flights,Flight Number,whole,Fact,Business key part,0,Flight identifier; not unique alone.
+Flights,Tail Number,text,Fact,,4638,Aircraft registration; missing allowed.
+Flights,Origin,text,Fact,FK + Business key part,0,Departure airport code.
+Flights,Destination,text,Fact,FK + Business key part,0,Arrival airport code.
+Flights,Sched Dep Time,whole,Fact,Business key part,0,Scheduled local departure in HHMM integer format.
+Flights,Dep Delay,whole,Fact,,25229,Signed departure delay in minutes; negative means early.
+Flights,Taxi Out,whole,Fact,,25515,Taxi-out duration (minutes).
+Flights,Taxi In,whole,Fact,,25838,Taxi-in duration (minutes).
+Flights,Air Time,whole,Fact,,26781,Time airborne (minutes).
+Flights,Distance,whole,Fact,,0,Flight distance (miles; unit assumed from US flight convention; confirm source documentation).
+Flights,Arr Delay,whole,Fact,,26781,Signed arrival delay in minutes; negative means early.
+Flights,Diverted,whole,Fact,,0,Binary diversion flag.
+Flights,Cancelled,whole,Fact,,0,Binary cancellation flag.
+Flights,Cancellation Code,text,Fact,Source reason code (nullable),518368,Cancellation reason code; null for non-cancelled flights.
+Flights,NAS Delay,whole,Fact,,436528,National Air System delay minutes.
+Flights,Security Delay,whole,Fact,,436528,Security delay minutes.
+Flights,Carrier Delay,whole,Fact,,436528,Airline-caused delay minutes.
+Flights,Late Aircraft Delay,whole,Fact,,436528,Late inbound aircraft delay minutes.
+Flights,Weather Delay,whole,Fact,,436528,Weather delay minutes.
+Flights,Dep Hour,whole,Fact,FK,0,Scheduled local departure hour (0–23).
+Flights,Route,text,Fact,,0,Directional origin–destination label.
+Airlines,Airline Code,text,Dimension,PK,0,Source attribute; retained unchanged.
+Airlines,Airline Name,text,Dimension,,0,Source attribute; retained unchanged.
+Airlines,Airline,text,Dimension,,0,Source attribute; retained unchanged.
+Airlines,Carrier Type,text,Dimension,,0,Source attribute; retained unchanged.
+Origin Airport,Airport Code,text,Dimension,PK,0,Source attribute; retained unchanged.
+Origin Airport,Airport,text,Dimension,,0,Source attribute; retained unchanged.
+Origin Airport,City,text,Dimension,,0,Source attribute; retained unchanged.
+Origin Airport,State,text,Dimension,,0,Source attribute; retained unchanged.
+Origin Airport,State Name,text,Dimension,,0,Source attribute; retained unchanged.
+Origin Airport,Country,text,Dimension,,0,Source attribute; retained unchanged.
+Origin Airport,Latitude,decimal,Dimension,,0,Source attribute; retained unchanged.
+Origin Airport,Longitude,decimal,Dimension,,0,Source attribute; retained unchanged.
+Destination Airport,Dest Airport Code,text,Dimension,PK,0,Source attribute; retained unchanged.
+Destination Airport,Dest Airport,text,Dimension,,0,Source attribute; retained unchanged.
+Destination Airport,Dest City,text,Dimension,,0,Source attribute; retained unchanged.
+Destination Airport,Dest State,text,Dimension,,0,Source attribute; retained unchanged.
+Destination Airport,Dest State Name,text,Dimension,,0,Source attribute; retained unchanged.
+Destination Airport,Dest Country,text,Dimension,,0,Source attribute; retained unchanged.
+Destination Airport,Dest Latitude,decimal,Dimension,,0,Source attribute; retained unchanged.
+Destination Airport,Dest Longitude,decimal,Dimension,,0,Source attribute; retained unchanged.
+Date,Date,date,Dimension,PK,0,Source attribute; retained unchanged.
+Date,Week,text,Dimension,,0,Source attribute; retained unchanged.
+Date,Year,whole,Dimension,,0,Source attribute; retained unchanged.
+Date,Quarter,text,Dimension,,0,Source attribute; retained unchanged.
+Date,Month No,whole,Dimension,,0,Source attribute; retained unchanged.
+Date,Month,text,Dimension,,0,Source attribute; retained unchanged.
+Date,Month Start,date,Dimension,,0,Source attribute; retained unchanged.
+Date,Week No,whole,Dimension,,0,Source attribute; retained unchanged.
+Date,Weekday No,whole,Dimension,,0,Source attribute; retained unchanged.
+Date,Weekday,text,Dimension,,0,Source attribute; retained unchanged.
+Date,Day Type,text,Dimension,,0,Source attribute; retained unchanged.
+Forecast Calendar,Date,date,Disconnected forecast calendar,,0,Source attribute; retained unchanged.
+Forecast Calendar,Period,text,Disconnected forecast calendar,,0,Source attribute; retained unchanged.
+Departure Time,Hour,whole,Dimension,PK,0,Source attribute; retained unchanged.
+Departure Time,Hour Label,text,Dimension,,0,Source attribute; retained unchanged.
+Departure Time,Day Part No,whole,Dimension,,0,Source attribute; retained unchanged.
+Departure Time,Day Part,text,Dimension,,0,Source attribute; retained unchanged.
+Cancellation Reason,Code,text,Dimension,PK,0,Source attribute; retained unchanged.
+Cancellation Reason,Cancellation Reason,text,Dimension,,0,Source attribute; retained unchanged.
+Delay Cause,Delay Cause,text,Disconnected selector,,0,Source attribute; retained unchanged.
+Delay Cause,Cause No,whole,Disconnected selector,,0,Source attribute; retained unchanged.
+Metric,Metric,text,Disconnected selector,,0,Source attribute; retained unchanged.
+Metric,Metric No,whole,Disconnected selector,,0,Source attribute; retained unchanged.
+Delay Threshold,Threshold (min),whole,Disconnected selector,,0,Source attribute; retained unchanged.
+Top N,Top N,whole,Disconnected selector,,0,Source attribute; retained unchanged.
+Flights,Flight Status,text,Fact,Derived,0,Cancelled > Diverted > Unknown > Delayed (>=15 min) > On-time.
+Flights,Cancellation Reason Key,text,Fact,FK (derived),0,N/A for non-cancelled; UNKNOWN for missing cancellation code.
+Flights,QA Missing Delay Cause,logical,Fact,Derived QA flag,0,Delayed flight with at least one missing cause value.
+Flights,QA Delay Cause Mismatch,logical,Fact,Derived QA flag,0,Delayed flight whose arrival delay differs from the sum of cause minutes; null cause values count as zero.

@@ -1,0 +1,12 @@
+Origin Top 15 Flights = VAR r = RANKX(ALLSELECTED('Origin Airport'[Airport Code]), [Total Flights], , DESC, DENSE) RETURN IF([Total Flights] > 0 && r <= 15, [Total Flights])
+
+Destination Top 15 Flights = VAR r = RANKX(ALLSELECTED('Destination Airport'[Dest Airport Code]), [Total Flights], , DESC, DENSE) RETURN IF([Total Flights] > 0 && r <= 15, [Total Flights])
+
+Route Top 15 Flights = VAR r = RANKX(ALLSELECTED('Flights'[Route]), [Total Flights], , DESC, DENSE) RETURN IF([Total Flights] > 0 && r <= 15, [Total Flights])
+
+Airline Top N Metric = IF([Airline Top N Flag] = 1, [Selected Metric Value])
+
+Origin Top N Metric = IF([Origin Airport Top N Flag] = 1, [Selected Metric Value])
+
+Route Top N Metric = IF([Route Top N Flag] = 1, [Selected Metric Value])
+

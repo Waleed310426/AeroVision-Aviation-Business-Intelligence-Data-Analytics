@@ -1,0 +1,7 @@
+﻿One Table,One Column,Many Table,Many Column,Cardinality,Cross-filter,Active
+Airlines,Airline Code,Flights,Airline Code,1:*,Single (dimension to fact),Yes
+Origin Airport,Airport Code,Flights,Origin,1:*,Single (dimension to fact),Yes
+Destination Airport,Dest Airport Code,Flights,Destination,1:*,Single (dimension to fact),Yes
+Date,Date,Flights,Flight Date,1:*,Single (dimension to fact),Yes
+Departure Time,Hour,Flights,Dep Hour,1:*,Single (dimension to fact),Yes
+Cancellation Reason,Code,Flights,Cancellation Reason Key,1:*,Single (dimension to fact),Yes

@@ -1,0 +1,37 @@
+{
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "sidebarWidth": 256,
+    "outerPadding": 32,
+    "gap": 20,
+    "cardRadius": 16
+  },
+  "palette": {
+    "navy": "#0B132B",
+    "blue": "#2563EB",
+    "cyan": "#38BDF8",
+    "canvas": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "border": "#E2E8F0",
+    "muted": "#64748B",
+    "onTime": "#10B981",
+    "delayed": "#F59E0B",
+    "cancelled": "#EF4444",
+    "diverted": "#64748B"
+  },
+  "typography": {
+    "family": "Segoe UI",
+    "pageTitle": 32,
+    "sectionTitle": 18,
+    "kpi": 40,
+    "body": 14,
+    "caption": 12
+  },
+  "statusOrder": [
+    "On-time",
+    "Delayed",
+    "Cancelled",
+    "Diverted"
+  ]
+}

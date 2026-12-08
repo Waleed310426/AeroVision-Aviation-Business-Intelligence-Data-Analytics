@@ -1,0 +1,1972 @@
+{
+  "compatibilityLevel": 1601,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"pWorkbookPath\", \"fxReadSheet\", \"Flights\", \"Airlines\", \"Origin Airport\", \"Destination Airport\", \"Date\", \"Forecast Calendar\", \"Departure Time\", \"Cancellation Reason\", \"Delay Cause\", \"Metric\", \"Delay Threshold\", \"Top N\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.146.1254.0 (25.08)+791a7518fadc83da883d79322a2658aff57c8db3"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "cultures": [
+      {
+        "name": "en-US",
+        "linguisticMetadata": {
+          "content": {
+            "Language": "en-US",
+            "Version": "1.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": false
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "pWorkbookPath",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\Users\\Qursan\\Desktop\\waleed\\US Flights Jan 2026 - Model Tables.xlsx\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "0a3577fa-09f7-5197-9318-c5a8a0584d80"
+      },
+      {
+        "name": "fxReadSheet",
+        "expression": [
+          "(sheetName as text) as table =>",
+          "let",
+          "    Source = Excel.Workbook(File.Contents(pWorkbookPath), null, true),",
+          "    Sheet = Source{[Item=sheetName, Kind=\"Sheet\"]}[Data],",
+          "    Headers = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true])",
+          "in",
+          "    Headers"
+        ],
+        "kind": "m",
+        "lineageTag": "e595b74f-40af-5d74-b296-40072304d30d"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "8545f1b2-6079-5df4-b4ef-0d6e0d6e0b91",
+        "fromColumn": "Airline Code",
+        "fromTable": "Flights",
+        "toColumn": "Airline Code",
+        "toTable": "Airlines"
+      },
+      {
+        "name": "70c31e0a-1a88-5cba-aa1d-8da8d5632569",
+        "fromColumn": "Origin",
+        "fromTable": "Flights",
+        "toColumn": "Airport Code",
+        "toTable": "Origin Airport"
+      },
+      {
+        "name": "714ba352-ec06-5704-a31f-d546480323ea",
+        "fromColumn": "Destination",
+        "fromTable": "Flights",
+        "toColumn": "Dest Airport Code",
+        "toTable": "Destination Airport"
+      },
+      {
+        "name": "36b0c89f-8d8b-55b1-a284-0ac6bcb0781d",
+        "fromColumn": "Flight Date",
+        "fromTable": "Flights",
+        "toColumn": "Date",
+        "toTable": "Date"
+      },
+      {
+        "name": "53cd6a1e-3fbb-5f0e-93f4-3d4df21c6193",
+        "fromColumn": "Dep Hour",
+        "fromTable": "Flights",
+        "toColumn": "Hour",
+        "toTable": "Departure Time"
+      },
+      {
+        "name": "e1f12d72-f1c6-5e83-b526-a54afcfea669",
+        "fromColumn": "Cancellation Reason Key",
+        "fromTable": "Flights",
+        "toColumn": "Code",
+        "toTable": "Cancellation Reason"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Flights",
+        "columns": [
+          {
+            "name": "Flight Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "description": "Scheduled flight date; join to Date.",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "36b0c89f-8d8b-55b1-a284-0ac6bcb0781d",
+            "sourceColumn": "Flight Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Airline Code",
+            "dataType": "string",
+            "description": "Operating airline code.",
+            "isHidden": true,
+            "lineageTag": "8545f1b2-6079-5df4-b4ef-0d6e0d6e0b91",
+            "sourceColumn": "Airline Code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Flight Number",
+            "dataType": "int64",
+            "description": "Flight identifier; not unique alone.",
+            "formatString": "0",
+            "lineageTag": "d62be815-94ab-58b6-a0d3-ced99ef1b7ac",
+            "sourceColumn": "Flight Number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tail Number",
+            "dataType": "string",
+            "description": "Aircraft registration; missing allowed.",
+            "lineageTag": "dd293f15-c92c-520d-9c02-d97b6cf90eaa",
+            "sourceColumn": "Tail Number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Origin",
+            "dataType": "string",
+            "description": "Departure airport code.",
+            "lineageTag": "70c31e0a-1a88-5cba-aa1d-8da8d5632569",
+            "sourceColumn": "Origin",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Destination",
+            "dataType": "string",
+            "description": "Arrival airport code.",
+            "lineageTag": "714ba352-ec06-5704-a31f-d546480323ea",
+            "sourceColumn": "Destination",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Sched Dep Time",
+            "dataType": "int64",
+            "description": "Scheduled local departure in HHMM integer format.",
+            "formatString": "0",
+            "lineageTag": "464cc010-a06c-5763-9d5f-5efdc504ffd8",
+            "sourceColumn": "Sched Dep Time",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Dep Delay",
+            "dataType": "int64",
+            "description": "Signed departure delay in minutes; negative means early.",
+            "formatString": "0",
+            "lineageTag": "858234f4-2a51-5881-8fcc-f8d88b20ad50",
+            "sourceColumn": "Dep Delay",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Taxi Out",
+            "dataType": "int64",
+            "description": "Taxi-out duration (minutes).",
+            "formatString": "0",
+            "lineageTag": "c9ce87fc-dce5-5184-b4ca-a9a9ca869702",
+            "sourceColumn": "Taxi Out",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Taxi In",
+            "dataType": "int64",
+            "description": "Taxi-in duration (minutes).",
+            "formatString": "0",
+            "lineageTag": "cd539cd9-cb88-5f2e-868c-cffb32738824",
+            "sourceColumn": "Taxi In",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Air Time",
+            "dataType": "int64",
+            "description": "Time airborne (minutes).",
+            "formatString": "0",
+            "lineageTag": "e630f31c-2da1-539d-9079-11b7b27b3a23",
+            "sourceColumn": "Air Time",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Distance",
+            "dataType": "int64",
+            "description": "Flight distance (miles; unit assumed from US flight convention; confirm source documentation).",
+            "formatString": "0",
+            "lineageTag": "c602cd20-31f0-5504-922e-d5d0e696ab31",
+            "sourceColumn": "Distance",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Arr Delay",
+            "dataType": "int64",
+            "description": "Signed arrival delay in minutes; negative means early.",
+            "formatString": "0",
+            "lineageTag": "df0f0afe-5c55-5b93-81ed-744ca6e0b8ab",
+            "sourceColumn": "Arr Delay",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Diverted",
+            "dataType": "int64",
+            "description": "Binary diversion flag.",
+            "formatString": "0",
+            "lineageTag": "e7245df7-3738-5561-8ba2-d7700883820c",
+            "sourceColumn": "Diverted",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cancelled",
+            "dataType": "int64",
+            "description": "Binary cancellation flag.",
+            "formatString": "0",
+            "lineageTag": "63840c7a-306d-5941-96fc-56b652b4ccd7",
+            "sourceColumn": "Cancelled",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cancellation Code",
+            "dataType": "string",
+            "description": "Cancellation reason code; null for non-cancelled flights.",
+            "isHidden": true,
+            "lineageTag": "52a325d4-d57e-58dd-855f-acedc4df1da0",
+            "sourceColumn": "Cancellation Code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NAS Delay",
+            "dataType": "int64",
+            "description": "National Air System delay minutes.",
+            "formatString": "0",
+            "lineageTag": "d2000aff-cbe8-5340-bc79-f2e7814f1738",
+            "sourceColumn": "NAS Delay",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Security Delay",
+            "dataType": "int64",
+            "description": "Security delay minutes.",
+            "formatString": "0",
+            "lineageTag": "3cbe6da7-c450-529a-a98c-116d88fb27bc",
+            "sourceColumn": "Security Delay",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Carrier Delay",
+            "dataType": "int64",
+            "description": "Airline-caused delay minutes.",
+            "formatString": "0",
+            "lineageTag": "0c6da75a-1543-5394-89ed-0fd1eb3f4042",
+            "sourceColumn": "Carrier Delay",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Late Aircraft Delay",
+            "dataType": "int64",
+            "description": "Late inbound aircraft delay minutes.",
+            "formatString": "0",
+            "lineageTag": "20b41f19-83a6-579c-a721-f566d373c2aa",
+            "sourceColumn": "Late Aircraft Delay",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weather Delay",
+            "dataType": "int64",
+            "description": "Weather delay minutes.",
+            "formatString": "0",
+            "lineageTag": "06b2836f-1e19-5a43-a832-f513d1fe94ff",
+            "sourceColumn": "Weather Delay",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Dep Hour",
+            "dataType": "int64",
+            "description": "Scheduled local departure hour (0–23).",
+            "formatString": "0",
+            "lineageTag": "53cd6a1e-3fbb-5f0e-93f4-3d4df21c6193",
+            "sourceColumn": "Dep Hour",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Route",
+            "dataType": "string",
+            "description": "Directional origin–destination label.",
+            "lineageTag": "26405d4d-cdc7-5ebb-96ea-5b5ff16815e4",
+            "sourceColumn": "Route",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Flight Status",
+            "dataType": "string",
+            "description": "Cancelled > Diverted > Unknown > Delayed (>=15 min) > On-time.",
+            "lineageTag": "5729b366-990a-55eb-bfd1-55b030401748",
+            "sourceColumn": "Flight Status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cancellation Reason Key",
+            "dataType": "string",
+            "description": "N/A for non-cancelled; UNKNOWN for missing cancellation code.",
+            "isHidden": true,
+            "lineageTag": "e1f12d72-f1c6-5e83-b526-a54afcfea669",
+            "sourceColumn": "Cancellation Reason Key",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "QA Missing Delay Cause",
+            "dataType": "boolean",
+            "description": "Delayed flight with at least one missing cause value.",
+            "isHidden": true,
+            "lineageTag": "61d0ced7-1bdf-511d-9031-d68f6702072e",
+            "sourceColumn": "QA Missing Delay Cause",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "QA Delay Cause Mismatch",
+            "dataType": "boolean",
+            "description": "Delayed flight whose arrival delay differs from the sum of cause minutes; null cause values count as zero.",
+            "isHidden": true,
+            "lineageTag": "7c0f5192-e034-588b-b05a-1b3f3123392b",
+            "sourceColumn": "QA Delay Cause Mismatch",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Scheduled flight grain: one row per flight.",
+        "lineageTag": "6ea6fc87-5e24-5fe3-854d-1c857e93d74a",
+        "measures": [
+          {
+            "name": "Total Flights",
+            "description": "One row per scheduled flight in the source.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "COUNTROWS(Flights)",
+            "formatString": "#,0",
+            "lineageTag": "9171e157-b7b6-59fb-a6d9-199dbd283a26"
+          },
+          {
+            "name": "On-Time Flights",
+            "description": "On-Time Flights",
+            "displayFolder": "01 Flight Operations",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Flight Status] = \"On-time\")), 0)",
+            "formatString": "#,0",
+            "lineageTag": "b8ff33d7-657f-519c-b1ed-55203e0ca6c8"
+          },
+          {
+            "name": "Delayed Flights",
+            "description": "Delayed Flights",
+            "displayFolder": "01 Flight Operations",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Flight Status] = \"Delayed\")), 0)",
+            "formatString": "#,0",
+            "lineageTag": "de178c60-44ca-5c08-8115-244ea281e40b"
+          },
+          {
+            "name": "Cancelled Flights",
+            "description": "Cancelled Flights",
+            "displayFolder": "01 Flight Operations",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Flight Status] = \"Cancelled\")), 0)",
+            "formatString": "#,0",
+            "lineageTag": "66882bc3-d92a-548f-bac9-c960fd9ea05d"
+          },
+          {
+            "name": "Diverted Flights",
+            "description": "Diverted Flights",
+            "displayFolder": "01 Flight Operations",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Flight Status] = \"Diverted\")), 0)",
+            "formatString": "#,0",
+            "lineageTag": "f1563450-7e96-5519-95fd-2c1f149457eb"
+          },
+          {
+            "name": "Unknown Flights",
+            "description": "Unknown Flights",
+            "displayFolder": "01 Flight Operations",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Flight Status] = \"Unknown\")), 0)",
+            "formatString": "#,0",
+            "lineageTag": "39d5f57f-f0bb-5afd-b592-7ecf5009917c"
+          },
+          {
+            "name": "Completed Flights",
+            "description": "Completed flights with known arrival delay; excludes cancelled and diverted flights.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "[On-Time Flights] + [Delayed Flights]",
+            "formatString": "#,0",
+            "lineageTag": "beefd6af-d120-50c9-91c2-1c7212491e28"
+          },
+          {
+            "name": "On-Time Performance",
+            "description": "Arrival less than 15 minutes late, among completed flights with known arrival delay.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DIVIDE([On-Time Flights], [Completed Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "ce18c15e-e735-5283-9a25-368732be9d4e"
+          },
+          {
+            "name": "Status Reconciliation",
+            "description": "Expected zero; checks status counts against total rows.",
+            "displayFolder": "08 Data Quality",
+            "expression": "[Total Flights] - [On-Time Flights] - [Delayed Flights] - [Cancelled Flights] - [Diverted Flights] - [Unknown Flights]",
+            "formatString": "#,0",
+            "lineageTag": "18d18e94-fd5f-526e-b38f-dc9457b02bfe"
+          },
+          {
+            "name": "Average Arrival Delay",
+            "description": "Signed delay in minutes; nulls excluded.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "AVERAGE(Flights[Arr Delay])",
+            "formatString": "0.00 \"min\"",
+            "lineageTag": "fa54b2d4-bb76-57d8-9a85-28f78115afe9"
+          },
+          {
+            "name": "Average Departure Delay",
+            "description": "Signed delay across all nonblank departure-delay values.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "AVERAGE(Flights[Dep Delay])",
+            "formatString": "0.00 \"min\"",
+            "lineageTag": "af0fe1f4-3abc-534a-ba71-dd47e937d0a0"
+          },
+          {
+            "name": "Flight Completion Rate",
+            "description": "Completed flights with recorded arrival delay / all scheduled flights.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DIVIDE([Completed Flights], [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "c59b3c87-3512-5530-9964-a5d28d8f95fa"
+          },
+          {
+            "name": "Cancellation Rate",
+            "description": "Cancelled flights / all scheduled flights.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DIVIDE([Cancelled Flights], [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "4f5bd4ad-9912-5c37-8f6e-6d71444042bf"
+          },
+          {
+            "name": "Diversion Rate",
+            "description": "Diverted flights / all scheduled flights.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DIVIDE([Diverted Flights], [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "e3e53213-d14b-578f-a2d1-53baaee6bd0f"
+          },
+          {
+            "name": "Active Airlines",
+            "description": "Carriers with flight records in current context.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DISTINCTCOUNT(Flights[Airline Code])",
+            "formatString": "#,0",
+            "lineageTag": "68a6bfb3-c50d-5590-bb15-20b4d1c35146"
+          },
+          {
+            "name": "Active Origin Airports",
+            "description": "Unique departure airports represented in flight records.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DISTINCTCOUNT(Flights[Origin])",
+            "formatString": "#,0",
+            "lineageTag": "2ba9a630-421c-5168-820f-b6a613cb49f6"
+          },
+          {
+            "name": "Active Destination Airports",
+            "description": "Unique arrival airports represented in flight records.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DISTINCTCOUNT(Flights[Destination])",
+            "formatString": "#,0",
+            "lineageTag": "2b129b1b-c566-508c-8307-93d921634a1e"
+          },
+          {
+            "name": "Unique Routes",
+            "description": "Unique directed origin–destination pairs.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DISTINCTCOUNT(Flights[Route])",
+            "formatString": "#,0",
+            "lineageTag": "4857a726-a541-5dbf-82a6-7afd694df011"
+          },
+          {
+            "name": "Active Aircraft",
+            "description": "Distinct nonblank aircraft registration numbers.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DISTINCTCOUNTNOBLANK(Flights[Tail Number])",
+            "formatString": "#,0",
+            "lineageTag": "2a733f78-54bb-583e-8016-27a3a0053cd2"
+          },
+          {
+            "name": "Active Flight Days",
+            "description": "Days with at least one flight record.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DISTINCTCOUNT(Flights[Flight Date])",
+            "formatString": "#,0",
+            "lineageTag": "5ea669f0-31ef-5585-867d-159d6fad1902"
+          },
+          {
+            "name": "Average Daily Flights",
+            "description": "Flights per selected calendar day, including zero-flight days.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DIVIDE([Total Flights], COUNTROWS(VALUES('Date'[Date])))",
+            "formatString": "0.00",
+            "lineageTag": "ab97355c-3015-5940-a85a-fc4f016e277b"
+          },
+          {
+            "name": "Average Air Time",
+            "description": "Mean recorded airborne minutes; blanks excluded.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "AVERAGE(Flights[Air Time])",
+            "formatString": "0.00 \"min\"",
+            "lineageTag": "5adf71a5-ccf2-53ec-8bd2-08f80a151a90"
+          },
+          {
+            "name": "Total Air Time Hours",
+            "description": "Recorded airborne minutes converted to hours.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "DIVIDE(SUM(Flights[Air Time]), 60)",
+            "formatString": "0.00 \"h\"",
+            "lineageTag": "9e1f405b-9165-57a3-918f-2992d173e717"
+          },
+          {
+            "name": "Average Taxi Out",
+            "description": "Average recorded outbound taxi minutes.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "AVERAGE(Flights[Taxi Out])",
+            "formatString": "0.00 \"min\"",
+            "lineageTag": "5ba377bc-a5f7-5a88-95ce-f2388a50a76e"
+          },
+          {
+            "name": "Average Taxi In",
+            "description": "Average recorded inbound taxi minutes.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "AVERAGE(Flights[Taxi In])",
+            "formatString": "0.00 \"min\"",
+            "lineageTag": "45db3e9a-e68d-5f35-803f-6182298856e2"
+          },
+          {
+            "name": "Total Scheduled Distance",
+            "description": "Sum of source route distance across scheduled flights, including cancellations; not flown distance.",
+            "displayFolder": "01 Flight Operations",
+            "expression": "SUM(Flights[Distance])",
+            "formatString": "#,0 \"mi\"",
+            "lineageTag": "e3e63b69-9a55-5944-aee2-64383d70ae78"
+          },
+          {
+            "name": "Average Scheduled Distance",
+            "description": "Mean scheduled route distance (miles).",
+            "displayFolder": "01 Flight Operations",
+            "expression": "AVERAGE(Flights[Distance])",
+            "formatString": "0.00 \"mi\"",
+            "lineageTag": "2d7e0a52-34d3-5ed1-8a37-9f1c092c5f1c"
+          },
+          {
+            "name": "Arrival Delay Rate",
+            "description": "Arrival delay >=15 minutes / completed flights with known arrival delay.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "DIVIDE([Delayed Flights], [Completed Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "1387a572-d02a-568a-bc68-a438de53aac2"
+          },
+          {
+            "name": "Early Arrivals",
+            "description": "Completed flights with negative arrival delay.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "COALESCE(CALCULATE([Completed Flights], KEEPFILTERS(Flights[Arr Delay] < 0)), 0)",
+            "formatString": "#,0",
+            "lineageTag": "2ed12748-25d8-5232-aa02-f022c01840fe"
+          },
+          {
+            "name": "Exactly On-Time Arrivals",
+            "description": "Completed flights arriving exactly at scheduled time; strict equality excludes blank.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "COALESCE(CALCULATE([Completed Flights], KEEPFILTERS(Flights[Arr Delay] == 0)), 0)",
+            "formatString": "#,0",
+            "lineageTag": "b94a3852-68df-5ad0-8d31-a70bd4439968"
+          },
+          {
+            "name": "Average Delay - Delayed Flights",
+            "description": "Average arrival delay among flights delayed 15+ minutes.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "CALCULATE([Average Arrival Delay], KEEPFILTERS(Flights[Flight Status] = \"Delayed\"))",
+            "formatString": "0.00 \"min\"",
+            "lineageTag": "b3bfa984-f817-53ab-b922-63e9db9af620"
+          },
+          {
+            "name": "Total Delayed Arrival Minutes",
+            "description": "Sum of arrival delay for completed flights delayed at least 15 minutes.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "COALESCE(CALCULATE(SUM(Flights[Arr Delay]), KEEPFILTERS(Flights[Flight Status] = \"Delayed\")), 0)",
+            "formatString": "#,0 \"min\"",
+            "lineageTag": "d6dd9645-bc00-50a1-b1d9-c19575b0fd9b"
+          },
+          {
+            "name": "Positive Arrival Delay Minutes",
+            "description": "Sum of strictly positive arrival delay across completed flights.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "COALESCE(CALCULATE(SUM(Flights[Arr Delay]), KEEPFILTERS(Flights[Arr Delay] > 0), KEEPFILTERS(Flights[Flight Status] IN {\"On-time\", \"Delayed\"})), 0)",
+            "formatString": "#,0 \"min\"",
+            "lineageTag": "7426b124-bc07-517c-a0f0-245c0f9f03c4"
+          },
+          {
+            "name": "Known Departure Delay Flights",
+            "description": "Flights with a recorded departure-delay value, including diverted or cancelled if recorded.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "COUNT(Flights[Dep Delay])",
+            "formatString": "#,0",
+            "lineageTag": "c86473bc-e028-5942-a344-16265f0580ec"
+          },
+          {
+            "name": "Departure Delayed Flights",
+            "description": "Flights with recorded departure delay at least 15 minutes.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Dep Delay] >= 15)), 0)",
+            "formatString": "#,0",
+            "lineageTag": "e6b1d9c1-97da-555d-bdb1-577046ee0f3a"
+          },
+          {
+            "name": "Departure Delay Rate",
+            "description": "Departure delays >=15 minutes / flights with known departure delay.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "DIVIDE([Departure Delayed Flights], [Known Departure Delay Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "d66fc414-349a-5073-835a-156e7dc339be"
+          },
+          {
+            "name": "Severely Delayed Flights",
+            "description": "Completed flights with arrival delay >=60 minutes.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "COALESCE(CALCULATE([Completed Flights], KEEPFILTERS(Flights[Arr Delay] >= 60)), 0)",
+            "formatString": "#,0",
+            "lineageTag": "c76abfc2-bfc0-5898-b698-64c0534ada93"
+          },
+          {
+            "name": "Severe Delay Rate",
+            "description": "Completed flights delayed >=60 minutes / all completed flights.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "DIVIDE([Severely Delayed Flights], [Completed Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "cae5a5a5-dca7-52ec-9f22-c5fd574d81b8"
+          },
+          {
+            "name": "Median Arrival Delay",
+            "description": "Median signed arrival delay; blank values excluded.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "MEDIAN(Flights[Arr Delay])",
+            "formatString": "0.00 \"min\"",
+            "lineageTag": "3a153f69-a851-5d32-90a8-337e7f3af44d"
+          },
+          {
+            "name": "P90 Arrival Delay",
+            "description": "90th percentile of recorded signed arrival delay.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "PERCENTILE.INC(Flights[Arr Delay], 0.90)",
+            "formatString": "0.00 \"min\"",
+            "lineageTag": "cc41208e-b911-5ae1-a9ad-78301f2671af"
+          },
+          {
+            "name": "P95 Arrival Delay",
+            "description": "95th percentile of recorded signed arrival delay.",
+            "displayFolder": "02 Delay & Punctuality",
+            "expression": "PERCENTILE.INC(Flights[Arr Delay], 0.95)",
+            "formatString": "0.00 \"min\"",
+            "lineageTag": "0672495c-0ba0-56f7-992e-d228ffa740db"
+          },
+          {
+            "name": "Carrier Delay Minutes",
+            "description": "Attributed Carrier minutes for flights delayed 15+ minutes.",
+            "displayFolder": "03 Delay Causes",
+            "expression": "COALESCE(CALCULATE(SUM(Flights[Carrier Delay]), KEEPFILTERS(Flights[Flight Status] = \"Delayed\")), 0)",
+            "formatString": "#,0 \"min\"",
+            "lineageTag": "7620d145-b874-58c3-aaaf-cf85fcf0a642"
+          },
+          {
+            "name": "Late Aircraft Delay Minutes",
+            "description": "Attributed Late Aircraft minutes for flights delayed 15+ minutes.",
+            "displayFolder": "03 Delay Causes",
+            "expression": "COALESCE(CALCULATE(SUM(Flights[Late Aircraft Delay]), KEEPFILTERS(Flights[Flight Status] = \"Delayed\")), 0)",
+            "formatString": "#,0 \"min\"",
+            "lineageTag": "955ea061-80d6-5db2-a3ef-6be778001c49"
+          },
+          {
+            "name": "NAS Delay Minutes",
+            "description": "Attributed NAS minutes for flights delayed 15+ minutes.",
+            "displayFolder": "03 Delay Causes",
+            "expression": "COALESCE(CALCULATE(SUM(Flights[NAS Delay]), KEEPFILTERS(Flights[Flight Status] = \"Delayed\")), 0)",
+            "formatString": "#,0 \"min\"",
+            "lineageTag": "f6b26a34-b109-5904-a51e-29597e1981ec"
+          },
+          {
+            "name": "Weather Delay Minutes",
+            "description": "Attributed Weather minutes for flights delayed 15+ minutes.",
+            "displayFolder": "03 Delay Causes",
+            "expression": "COALESCE(CALCULATE(SUM(Flights[Weather Delay]), KEEPFILTERS(Flights[Flight Status] = \"Delayed\")), 0)",
+            "formatString": "#,0 \"min\"",
+            "lineageTag": "8d42cf97-b44c-51de-9f90-5cd18be7ae28"
+          },
+          {
+            "name": "Security Delay Minutes",
+            "description": "Attributed Security minutes for flights delayed 15+ minutes.",
+            "displayFolder": "03 Delay Causes",
+            "expression": "COALESCE(CALCULATE(SUM(Flights[Security Delay]), KEEPFILTERS(Flights[Flight Status] = \"Delayed\")), 0)",
+            "formatString": "#,0 \"min\"",
+            "lineageTag": "a583b85f-4e66-505f-b644-2a580545cd88"
+          },
+          {
+            "name": "Total Attributed Delay Minutes",
+            "description": "Sum of five recorded cause columns for delayed flights.",
+            "displayFolder": "03 Delay Causes",
+            "expression": "[Carrier Delay Minutes] + [Late Aircraft Delay Minutes] + [NAS Delay Minutes] + [Weather Delay Minutes] + [Security Delay Minutes]",
+            "formatString": "#,0 \"min\"",
+            "lineageTag": "1f9f704a-468c-5e11-b18c-10b0477fac76"
+          },
+          {
+            "name": "Selected Delay Cause Minutes",
+            "description": "Supports single or multi-select; no selection means all five causes.",
+            "displayFolder": "03 Delay Causes",
+            "expression": "SUMX(VALUES('Delay Cause'[Cause No]), SWITCH('Delay Cause'[Cause No], 1, [Carrier Delay Minutes], 2, [Late Aircraft Delay Minutes], 3, [NAS Delay Minutes], 4, [Weather Delay Minutes], 5, [Security Delay Minutes]))",
+            "formatString": "#,0 \"min\"",
+            "lineageTag": "a19e7754-f3e8-57c1-9bd0-70b375f24631"
+          },
+          {
+            "name": "Selected Delay Cause Share",
+            "description": "Share of attributed minutes, not share of flights.",
+            "displayFolder": "03 Delay Causes",
+            "expression": "DIVIDE([Selected Delay Cause Minutes], [Total Attributed Delay Minutes])",
+            "formatString": "0.00%",
+            "lineageTag": "259ce373-d258-5951-8f23-cc3aa281930e"
+          },
+          {
+            "name": "Delay Attribution Reconciliation",
+            "description": "Expected zero when all delayed arrival minutes are attributed.",
+            "displayFolder": "03 Delay Causes",
+            "expression": "[Total Delayed Arrival Minutes] - [Total Attributed Delay Minutes]",
+            "formatString": "#,0",
+            "lineageTag": "9a9e73ec-07d5-5c40-bbd4-2c155d3d779d"
+          },
+          {
+            "name": "Weather Cancellations",
+            "description": "Cancelled flights with weather code B.",
+            "displayFolder": "04 Cancellations",
+            "expression": "CALCULATE([Cancelled Flights], KEEPFILTERS('Cancellation Reason'[Code] = \"B\"))",
+            "formatString": "#,0",
+            "lineageTag": "b73ee1f2-414a-514d-aad2-036c2f17fe90"
+          },
+          {
+            "name": "Carrier Cancellations",
+            "description": "Cancelled flights with carrier code A.",
+            "displayFolder": "04 Cancellations",
+            "expression": "CALCULATE([Cancelled Flights], KEEPFILTERS('Cancellation Reason'[Code] = \"A\"))",
+            "formatString": "#,0",
+            "lineageTag": "5be2a119-9f58-5df5-b4f2-a116cae469d9"
+          },
+          {
+            "name": "NAS Cancellations",
+            "description": "Cancelled flights with air system code C.",
+            "displayFolder": "04 Cancellations",
+            "expression": "CALCULATE([Cancelled Flights], KEEPFILTERS('Cancellation Reason'[Code] = \"C\"))",
+            "formatString": "#,0",
+            "lineageTag": "3b94820a-b38c-594a-82f2-8ae63b22b4b6"
+          },
+          {
+            "name": "Security Cancellations",
+            "description": "Cancelled flights with security code D.",
+            "displayFolder": "04 Cancellations",
+            "expression": "CALCULATE([Cancelled Flights], KEEPFILTERS('Cancellation Reason'[Code] = \"D\"))",
+            "formatString": "#,0",
+            "lineageTag": "2d98929b-0abf-5076-921f-43b31276fe25"
+          },
+          {
+            "name": "Weather Cancellation Share",
+            "description": "Weather cancellations / all cancelled flights for the remaining filters.",
+            "displayFolder": "04 Cancellations",
+            "expression": "DIVIDE([Weather Cancellations], CALCULATE([Cancelled Flights], REMOVEFILTERS('Cancellation Reason')))",
+            "formatString": "0.00%",
+            "lineageTag": "5e7141c1-4f0c-5531-ba34-0c22c400b675"
+          },
+          {
+            "name": "Cancellation Reason Share",
+            "description": "Current reason share of cancellations; use reason as axis.",
+            "displayFolder": "04 Cancellations",
+            "expression": "DIVIDE([Cancelled Flights], CALCULATE([Cancelled Flights], REMOVEFILTERS('Cancellation Reason')))",
+            "formatString": "0.00%",
+            "lineageTag": "bd81a705-10d5-5059-945e-e1057cccd5c0"
+          },
+          {
+            "name": "Flights MTD",
+            "description": "Month to date ending at latest selected date; January coverage only.",
+            "displayFolder": "05 Time Intelligence",
+            "expression": [
+              "VAR d = MAX('Date'[Date])",
+              "RETURN IF(NOT ISBLANK(d), CALCULATE([Total Flights], FILTER(ALL('Date'), 'Date'[Date] >= DATE(YEAR(d), MONTH(d), 1) && 'Date'[Date] <= d)))"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "80eca778-5472-5f8e-a9cc-4560f2aa4a19"
+          },
+          {
+            "name": "Previous Day Flights",
+            "description": "Previous calendar day; blank for multi-date context or unavailable prior day.",
+            "displayFolder": "05 Time Intelligence",
+            "expression": [
+              "VAR d = SELECTEDVALUE('Date'[Date])",
+              "VAR prior = d - 1",
+              "RETURN IF(NOT ISBLANK(d) && CONTAINS(ALL('Date'), 'Date'[Date], prior), CALCULATE([Total Flights], FILTER(ALL('Date'), 'Date'[Date] = prior)))"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "6d0a8f74-79e6-5f63-9ea1-20b41eb50267"
+          },
+          {
+            "name": "Daily Flight Change",
+            "description": "Difference vs previous available calendar day; single-day context only.",
+            "displayFolder": "05 Time Intelligence",
+            "expression": [
+              "VAR p = [Previous Day Flights]",
+              "RETURN IF(NOT ISBLANK(p), [Total Flights] - p)"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "1e5c8593-e520-5afc-8e19-afda1ab70246"
+          },
+          {
+            "name": "Daily Flight Change %",
+            "description": "Percentage change relative to previous day; no January 1 comparison.",
+            "displayFolder": "05 Time Intelligence",
+            "expression": "DIVIDE([Daily Flight Change], [Previous Day Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "22e3bfdd-cfe9-585e-bcfb-daa63c792158"
+          },
+          {
+            "name": "Flights Rolling 7 Days",
+            "description": "Trailing seven complete calendar dates; blank for first six days.",
+            "displayFolder": "05 Time Intelligence",
+            "expression": [
+              "VAR d = MAX('Date'[Date])",
+              "VAR trailingDates = FILTER(ALL('Date'), 'Date'[Date] >= d - 6 && 'Date'[Date] <= d)",
+              "RETURN IF(NOT ISBLANK(d) && COUNTROWS(trailingDates) = 7, CALCULATE([Total Flights], trailingDates))"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "14d9d677-147e-5837-9522-fea7ab2c0832"
+          },
+          {
+            "name": "Rolling 7-Day Average Flights",
+            "description": "Trailing seven-day mean; requires seven source calendar days.",
+            "displayFolder": "05 Time Intelligence",
+            "expression": "DIVIDE([Flights Rolling 7 Days], 7)",
+            "formatString": "0.00",
+            "lineageTag": "745d817b-facc-5722-a71f-1de7e15b500d"
+          },
+          {
+            "name": "Rolling 7-Day OTP",
+            "description": "Weighted OTP for trailing seven dates, not an average of daily percentages.",
+            "displayFolder": "05 Time Intelligence",
+            "expression": [
+              "VAR d = MAX('Date'[Date])",
+              "VAR trailingDates = FILTER(ALL('Date'), 'Date'[Date] >= d - 6 && 'Date'[Date] <= d)",
+              "RETURN IF(NOT ISBLANK(d) && COUNTROWS(trailingDates) = 7, CALCULATE([On-Time Performance], trailingDates))"
+            ],
+            "formatString": "0.00%",
+            "lineageTag": "9c87325a-b086-5715-9cbd-eff06009f42b"
+          },
+          {
+            "name": "Weekday Flights",
+            "description": "Flights on Monday–Friday.",
+            "displayFolder": "05 Time Intelligence",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS('Date'[Day Type] = \"Weekday\"))",
+            "formatString": "#,0",
+            "lineageTag": "3adec10d-9c8c-538a-8ba3-b137db530501"
+          },
+          {
+            "name": "Weekend Flights",
+            "description": "Flights on Saturday–Sunday.",
+            "displayFolder": "05 Time Intelligence",
+            "expression": "CALCULATE([Total Flights], KEEPFILTERS('Date'[Day Type] = \"Weekend\"))",
+            "formatString": "#,0",
+            "lineageTag": "f3bddb67-c04e-55a6-bf90-5c1416e2ed8b"
+          },
+          {
+            "name": "Selected Delay Threshold",
+            "description": "Arrival delay threshold; defaults to 15 for none/multiple choices.",
+            "displayFolder": "06 Dynamic Analytics",
+            "expression": "SELECTEDVALUE('Delay Threshold'[Threshold (min)], 15)",
+            "formatString": "#,0",
+            "lineageTag": "5bd4c044-e976-584c-9898-3351826cd0ae"
+          },
+          {
+            "name": "Flights Above Threshold",
+            "description": "Completed flights with arrival delay >= selected threshold (inclusive).",
+            "displayFolder": "06 Dynamic Analytics",
+            "expression": [
+              "VAR t = [Selected Delay Threshold]",
+              "RETURN COALESCE(CALCULATE([Completed Flights], KEEPFILTERS(Flights[Arr Delay] >= t)), 0)"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "fb7964cb-86b9-5fab-bd77-a21e705c8a04"
+          },
+          {
+            "name": "Dynamic Delay Rate",
+            "description": "Threshold-based delayed share of completed flights.",
+            "displayFolder": "06 Dynamic Analytics",
+            "expression": "DIVIDE([Flights Above Threshold], [Completed Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "59e9e408-97d0-5bfb-91e6-25c1919a4566"
+          },
+          {
+            "name": "Selected Top N",
+            "description": "Ranking limit; defaults to 10 for none/multiple choices.",
+            "displayFolder": "06 Dynamic Analytics",
+            "expression": "SELECTEDVALUE('Top N'[Top N], 10)",
+            "formatString": "#,0",
+            "lineageTag": "86d059bd-4b3a-5f11-89d7-dddc154252df"
+          },
+          {
+            "name": "Selected Metric Name",
+            "description": "Current metric label; default Flights.",
+            "displayFolder": "06 Dynamic Analytics",
+            "expression": "SELECTEDVALUE('Metric'[Metric], \"Flights\")",
+            "lineageTag": "20ad1e0b-7c5e-5eec-a92e-a540f3140f1d"
+          },
+          {
+            "name": "Selected Metric Value",
+            "description": "Numeric selector for four workbook metrics; use a single-select Metric slicer.",
+            "displayFolder": "06 Dynamic Analytics",
+            "expression": "SWITCH(SELECTEDVALUE('Metric'[Metric No], 1), 1, [Total Flights], 2, [On-Time Performance], 3, [Average Arrival Delay], 4, [Cancellation Rate], [Total Flights])",
+            "formatStringDefinition": {
+              "expression": "SWITCH(SELECTEDVALUE('Metric'[Metric No], 1), 2, \"0.00%\", 3, \"0.00\", 4, \"0.00%\", \"#,0\")"
+            },
+            "lineageTag": "7a9c5809-3228-5992-a800-33cfb05abfd5"
+          },
+          {
+            "name": "Dynamic Chart Title",
+            "description": "Optional visual title; use with dynamic ranked visual.",
+            "displayFolder": "06 Dynamic Analytics",
+            "expression": "[Selected Metric Name] & \" | Top \" & FORMAT([Selected Top N], \"0\")",
+            "lineageTag": "3bf6ec79-e2de-5839-b5fd-4dd74631059e"
+          },
+          {
+            "name": "Delay Threshold Title",
+            "description": "Dynamic threshold title, inclusive.",
+            "displayFolder": "06 Dynamic Analytics",
+            "expression": "\"Arrival delay ≥ \" & FORMAT([Selected Delay Threshold], \"0\") & \" min\"",
+            "lineageTag": "49d218f3-3e34-5031-bd3f-76e4e4b5ff21"
+          },
+          {
+            "name": "Airline Metric Rank",
+            "description": "Descending dense rank within visible selection. High delay/cancellation means worse, not better. Use exact axis 'Airlines'[Airline Name]. Ties can exceed Top N.",
+            "displayFolder": "07 Ranking",
+            "expression": [
+              "VAR currentValue = [Selected Metric Value]",
+              "RETURN IF(ISINSCOPE('Airlines'[Airline Name]) && [Total Flights] > 0 && NOT ISBLANK(currentValue), RANKX(FILTER(ALLSELECTED('Airlines'[Airline Name]), [Total Flights] > 0 && NOT ISBLANK([Selected Metric Value])), [Selected Metric Value], currentValue, DESC, DENSE))"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "6cd4687b-6777-59d9-81fa-1bf3605a339a"
+          },
+          {
+            "name": "Airline Top N Flag",
+            "description": "Visual-level filter = 1; includes ties.",
+            "displayFolder": "07 Ranking",
+            "expression": [
+              "VAR r = [Airline Metric Rank]",
+              "RETURN IF(NOT ISBLANK(r) && r <= [Selected Top N], 1, 0)"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "8e357c6e-6976-552a-9970-92175532310f"
+          },
+          {
+            "name": "Origin Airport Metric Rank",
+            "description": "Descending dense rank within visible selection. High delay/cancellation means worse, not better. Use exact axis 'Origin Airport'[Airport Code]. Ties can exceed Top N.",
+            "displayFolder": "07 Ranking",
+            "expression": [
+              "VAR currentValue = [Selected Metric Value]",
+              "RETURN IF(ISINSCOPE('Origin Airport'[Airport Code]) && [Total Flights] > 0 && NOT ISBLANK(currentValue), RANKX(FILTER(ALLSELECTED('Origin Airport'[Airport Code]), [Total Flights] > 0 && NOT ISBLANK([Selected Metric Value])), [Selected Metric Value], currentValue, DESC, DENSE))"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "46511c97-d3dc-510f-af45-31274531a579"
+          },
+          {
+            "name": "Origin Airport Top N Flag",
+            "description": "Visual-level filter = 1; includes ties.",
+            "displayFolder": "07 Ranking",
+            "expression": [
+              "VAR r = [Origin Airport Metric Rank]",
+              "RETURN IF(NOT ISBLANK(r) && r <= [Selected Top N], 1, 0)"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "ae428e03-c7c6-5b43-90e0-e9c869edae9f"
+          },
+          {
+            "name": "Route Metric Rank",
+            "description": "Descending dense rank within visible selection. High delay/cancellation means worse, not better. Use exact axis 'Flights'[Route]. Ties can exceed Top N.",
+            "displayFolder": "07 Ranking",
+            "expression": [
+              "VAR currentValue = [Selected Metric Value]",
+              "RETURN IF(ISINSCOPE('Flights'[Route]) && [Total Flights] > 0 && NOT ISBLANK(currentValue), RANKX(FILTER(ALLSELECTED('Flights'[Route]), [Total Flights] > 0 && NOT ISBLANK([Selected Metric Value])), [Selected Metric Value], currentValue, DESC, DENSE))"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "ac54068c-b3a7-5a3e-a756-1e487bbff935"
+          },
+          {
+            "name": "Route Top N Flag",
+            "description": "Visual-level filter = 1; includes ties.",
+            "displayFolder": "07 Ranking",
+            "expression": [
+              "VAR r = [Route Metric Rank]",
+              "RETURN IF(NOT ISBLANK(r) && r <= [Selected Top N], 1, 0)"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "ef06764a-c320-58bc-a802-0ca4c4b04ad2"
+          },
+          {
+            "name": "Missing Tail Numbers",
+            "description": "Missing registrations; informational, not automatically an error.",
+            "displayFolder": "08 Data Quality",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(ISBLANK(Flights[Tail Number]))), 0)",
+            "formatString": "#,0",
+            "lineageTag": "6bdf585f-8f92-5d10-b30a-2a8f3fb7c727"
+          },
+          {
+            "name": "Missing Completed Arrival Delay Rows",
+            "description": "Noncancelled, nondiverted flights without arrival delay; expected zero.",
+            "displayFolder": "08 Data Quality",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Cancelled] = 0), KEEPFILTERS(Flights[Diverted] = 0), KEEPFILTERS(ISBLANK(Flights[Arr Delay]))), 0)",
+            "formatString": "#,0",
+            "lineageTag": "4aa6aa20-15b1-537c-9d02-9612bf90f50e"
+          },
+          {
+            "name": "Missing Cancellation Reason Rows",
+            "description": "Cancelled flights missing a source cancellation code.",
+            "displayFolder": "08 Data Quality",
+            "expression": "COALESCE(CALCULATE([Cancelled Flights], KEEPFILTERS(ISBLANK(Flights[Cancellation Code]))), 0)",
+            "formatString": "#,0",
+            "lineageTag": "73560cae-dbf2-5eea-8c04-a551973dca42"
+          },
+          {
+            "name": "Overlapping Status Rows",
+            "description": "Flights both cancelled and diverted; expected zero.",
+            "displayFolder": "08 Data Quality",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[Cancelled] = 1), KEEPFILTERS(Flights[Diverted] = 1)), 0)",
+            "formatString": "#,0",
+            "lineageTag": "58412358-d9f1-5dc8-b7d9-bdf2306948ad"
+          },
+          {
+            "name": "Missing Delay Cause Rows",
+            "description": "Delayed flights with any missing cause column. Phase 07: uses hidden import QA flag.",
+            "displayFolder": "08 Data Quality",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[QA Missing Delay Cause] = TRUE())), 0)",
+            "formatString": "#,0",
+            "lineageTag": "1f4ca090-afd8-56a2-88e6-1186fdebf661"
+          },
+          {
+            "name": "Delay Cause Mismatch Rows",
+            "description": "Delayed rows with attribution sum not equal to arrival delay. Phase 07: uses hidden import QA flag.",
+            "displayFolder": "08 Data Quality",
+            "expression": "COALESCE(CALCULATE([Total Flights], KEEPFILTERS(Flights[QA Delay Cause Mismatch] = TRUE())), 0)",
+            "formatString": "#,0",
+            "lineageTag": "cc8e2245-ea9c-5f8b-a5cc-f19d304460f1"
+          },
+          {
+            "name": "Missing Tail Number Rate",
+            "description": "Share of rows missing aircraft identifier; informational.",
+            "displayFolder": "08 Data Quality",
+            "expression": "DIVIDE([Missing Tail Numbers], [Total Flights])",
+            "formatString": "0.00%",
+            "lineageTag": "979d075d-27d9-5723-b06b-25c5bd3cb32c"
+          },
+          {
+            "name": "Forecast Chart Actual",
+            "description": "Actual flights for a single forecast-axis date only; future dates blank. Ignores Date slicer.",
+            "displayFolder": "09 Experimental Forecast",
+            "expression": [
+              "VAR d = SELECTEDVALUE('Forecast Calendar'[Date])",
+              "RETURN IF(NOT ISBLANK(d) && CONTAINS(ALL('Date'), 'Date'[Date], d), CALCULATE([Total Flights], REMOVEFILTERS('Date'), TREATAS({d}, 'Date'[Date])))"
+            ],
+            "formatString": "#,0",
+            "lineageTag": "a4857da0-14c2-58f1-9d9b-5206180018dc"
+          },
+          {
+            "name": "Forecast Weekday Baseline",
+            "description": "Illustrative future baseline: mean January daily flight counts for matching weekday. Ignores Date slicer; not a validated forecast.",
+            "displayFolder": "09 Experimental Forecast",
+            "expression": [
+              "VAR d = SELECTEDVALUE('Forecast Calendar'[Date])",
+              "VAR lastActual = MAXX(ALL('Date'), 'Date'[Date])",
+              "VAR training = FILTER(ALL('Date'), WEEKDAY('Date'[Date], 2) = WEEKDAY(d, 2))",
+              "RETURN IF(NOT ISBLANK(d) && d > lastActual, AVERAGEX(training, VAR trainingDate = 'Date'[Date] RETURN COALESCE(CALCULATE([Total Flights], REMOVEFILTERS('Date'), TREATAS({trainingDate}, 'Date'[Date])), 0)))"
+            ],
+            "formatString": "0.00",
+            "lineageTag": "5634cfda-0846-576f-824c-6b4407960a9b"
+          },
+          {
+            "name": "Origin Top 15 Flights",
+            "description": "Report-specific display measure.",
+            "displayFolder": "10 Report Visual Helpers",
+            "expression": "VAR r = RANKX(ALLSELECTED('Origin Airport'[Airport Code]), [Total Flights], , DESC, DENSE) RETURN IF([Total Flights] > 0 && r <= 15, [Total Flights])",
+            "formatString": "#,0",
+            "lineageTag": "199fb3a5-a51e-589f-8479-2712263b1b39"
+          },
+          {
+            "name": "Destination Top 15 Flights",
+            "description": "Report-specific display measure.",
+            "displayFolder": "10 Report Visual Helpers",
+            "expression": "VAR r = RANKX(ALLSELECTED('Destination Airport'[Dest Airport Code]), [Total Flights], , DESC, DENSE) RETURN IF([Total Flights] > 0 && r <= 15, [Total Flights])",
+            "formatString": "#,0",
+            "lineageTag": "b28d131a-0ba5-50f4-8bac-8caa6160baf7"
+          },
+          {
+            "name": "Route Top 15 Flights",
+            "description": "Report-specific display measure.",
+            "displayFolder": "10 Report Visual Helpers",
+            "expression": "VAR r = RANKX(ALLSELECTED('Flights'[Route]), [Total Flights], , DESC, DENSE) RETURN IF([Total Flights] > 0 && r <= 15, [Total Flights])",
+            "formatString": "#,0",
+            "lineageTag": "80e6aca3-d4c4-503b-874b-849d26933d64"
+          },
+          {
+            "name": "Airline Top N Metric",
+            "description": "Report-specific display measure.",
+            "displayFolder": "10 Report Visual Helpers",
+            "expression": "IF([Airline Top N Flag] = 1, [Selected Metric Value])",
+            "formatStringDefinition": {
+              "expression": "SWITCH(SELECTEDVALUE('Metric'[Metric No], 1), 2, \"0.00%\", 3, \"0.00\", 4, \"0.00%\", \"#,0\")"
+            },
+            "lineageTag": "af7bbc22-8d39-53ef-aa91-8226db2ec43f"
+          },
+          {
+            "name": "Origin Top N Metric",
+            "description": "Report-specific display measure.",
+            "displayFolder": "10 Report Visual Helpers",
+            "expression": "IF([Origin Airport Top N Flag] = 1, [Selected Metric Value])",
+            "formatStringDefinition": {
+              "expression": "SWITCH(SELECTEDVALUE('Metric'[Metric No], 1), 2, \"0.00%\", 3, \"0.00\", 4, \"0.00%\", \"#,0\")"
+            },
+            "lineageTag": "cdd1b302-6e3e-59d9-bcc9-3224a04d633b"
+          },
+          {
+            "name": "Route Top N Metric",
+            "description": "Report-specific display measure.",
+            "displayFolder": "10 Report Visual Helpers",
+            "expression": "IF([Route Top N Flag] = 1, [Selected Metric Value])",
+            "formatStringDefinition": {
+              "expression": "SWITCH(SELECTEDVALUE('Metric'[Metric No], 1), 2, \"0.00%\", 3, \"0.00\", 4, \"0.00%\", \"#,0\")"
+            },
+            "lineageTag": "17ea766c-fee2-5bc7-ab20-ba18cbeefe3f"
+          },
+          {
+            "name": "OTP Display Color",
+            "description": "Illustrative design bands: >=80% green, >=70% amber, otherwise red; not official targets.",
+            "displayFolder": "10 Visual Formatting",
+            "expression": "VAR v = [On-Time Performance] RETURN IF(ISBLANK(v), \"#64748B\", IF(v >= 0.8, \"#047857\", IF(v >= 0.7, \"#B45309\", \"#B91C1C\")))",
+            "isHidden": true,
+            "lineageTag": "0eb5fec1-d1e1-55ba-9527-07ae45962d19"
+          },
+          {
+            "name": "Cancellation Display Color",
+            "description": "Illustrative design bands: <=2% green, <=5% amber, otherwise red; not official targets.",
+            "displayFolder": "10 Visual Formatting",
+            "expression": "VAR v = [Cancellation Rate] RETURN IF(ISBLANK(v), \"#64748B\", IF(v <= 0.02, \"#047857\", IF(v <= 0.05, \"#B45309\", \"#B91C1C\")))",
+            "isHidden": true,
+            "lineageTag": "12368575-9d6f-52b2-889a-77b5592c547e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Flights",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Flights\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Flight Date\", type date},",
+                "        {\"Airline Code\", type text},",
+                "        {\"Flight Number\", Int64.Type},",
+                "        {\"Tail Number\", type text},",
+                "        {\"Origin\", type text},",
+                "        {\"Destination\", type text},",
+                "        {\"Sched Dep Time\", Int64.Type},",
+                "        {\"Dep Delay\", Int64.Type},",
+                "        {\"Taxi Out\", Int64.Type},",
+                "        {\"Taxi In\", Int64.Type},",
+                "        {\"Air Time\", Int64.Type},",
+                "        {\"Distance\", Int64.Type},",
+                "        {\"Arr Delay\", Int64.Type},",
+                "        {\"Diverted\", Int64.Type},",
+                "        {\"Cancelled\", Int64.Type},",
+                "        {\"Cancellation Code\", type text},",
+                "        {\"NAS Delay\", Int64.Type},",
+                "        {\"Security Delay\", Int64.Type},",
+                "        {\"Carrier Delay\", Int64.Type},",
+                "        {\"Late Aircraft Delay\", Int64.Type},",
+                "        {\"Weather Delay\", Int64.Type},",
+                "        {\"Dep Hour\", Int64.Type},",
+                "        {\"Route\", type text}",
+                "    }, \"en-US\"),",
+                "    Status = Table.AddColumn(Typed, \"Flight Status\", each",
+                "        if [Cancelled] = 1 then \"Cancelled\"",
+                "        else if [Diverted] = 1 then \"Diverted\"",
+                "        else if [Arr Delay] = null then \"Unknown\"",
+                "        else if [Arr Delay] >= 15 then \"Delayed\"",
+                "        else \"On-time\", type text),",
+                "    ReasonKey = Table.AddColumn(Status, \"Cancellation Reason Key\", each",
+                "        if [Cancelled] = 0 and [Cancellation Code] = null then \"N/A\"",
+                "        else if [Cancellation Code] = null then \"UNKNOWN\"",
+                "        else [Cancellation Code], type text),",
+                "    MissingCause = Table.AddColumn(ReasonKey, \"QA Missing Delay Cause\", each",
+                "        [Flight Status] = \"Delayed\" and List.Contains({[Carrier Delay], [Late Aircraft Delay], [NAS Delay], [Weather Delay], [Security Delay]}, null), type logical),",
+                "    CauseMismatch = Table.AddColumn(MissingCause, \"QA Delay Cause Mismatch\", each",
+                "        if [Flight Status] <> \"Delayed\" then false else",
+                "        [Arr Delay] <> List.Sum(List.Transform({[Carrier Delay], [Late Aircraft Delay], [NAS Delay], [Weather Delay], [Security Delay]}, each if _ = null then 0 else _)), type logical)",
+                "in",
+                "    CauseMismatch"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Airlines",
+        "columns": [
+          {
+            "name": "Airline Code",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "isHidden": true,
+            "lineageTag": "ae97af58-bac3-598d-9a22-c710e265e204",
+            "sourceColumn": "Airline Code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Airline Name",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "a4b79216-19ff-5a56-a7ee-5468322bfda8",
+            "sourceColumn": "Airline Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Airline",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "fb0a0c7d-d1ca-524a-8349-130c86cc4a5f",
+            "sourceColumn": "Airline",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Carrier Type",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "25b04691-c043-5250-982b-194a21270d24",
+            "sourceColumn": "Carrier Type",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Dimension",
+        "lineageTag": "036ec498-41d9-5eb7-80ad-95b4e8860d04",
+        "partitions": [
+          {
+            "name": "Airlines",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Airlines\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Airline Code\", type text},",
+                "        {\"Airline Name\", type text},",
+                "        {\"Airline\", type text},",
+                "        {\"Carrier Type\", type text}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Origin Airport",
+        "columns": [
+          {
+            "name": "Airport Code",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "41809fb1-2a04-5195-b9f1-0beedc24f5cb",
+            "sourceColumn": "Airport Code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Airport",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "070fea54-4cf6-50e2-a5dd-57c9ff6c54b7",
+            "sourceColumn": "Airport",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City",
+            "dataCategory": "City",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "890790e0-888c-5283-99ea-904292194e39",
+            "sourceColumn": "City",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "0ea62063-ff66-5c3d-9f6f-2e196565c2e2",
+            "sourceColumn": "State",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "State Name",
+            "dataCategory": "StateOrProvince",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "d0db7425-e1f4-5e68-8f48-f7598e55ea5c",
+            "sourceColumn": "State Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Country",
+            "dataCategory": "Country",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "37850962-5d62-599a-8da0-bfccd82daece",
+            "sourceColumn": "Country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Latitude",
+            "dataCategory": "Latitude",
+            "dataType": "double",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "d7959ba8-42fc-59c4-8cd0-50b5cb375cb4",
+            "sourceColumn": "Latitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Longitude",
+            "dataCategory": "Longitude",
+            "dataType": "double",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "4397cec4-e56e-56e4-b0c3-e9c90c436e82",
+            "sourceColumn": "Longitude",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Dimension",
+        "lineageTag": "73738442-36ce-55bd-a25d-030e85d5ef04",
+        "partitions": [
+          {
+            "name": "Origin Airport",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Origin Airport\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Airport Code\", type text},",
+                "        {\"Airport\", type text},",
+                "        {\"City\", type text},",
+                "        {\"State\", type text},",
+                "        {\"State Name\", type text},",
+                "        {\"Country\", type text},",
+                "        {\"Latitude\", type number},",
+                "        {\"Longitude\", type number}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Destination Airport",
+        "columns": [
+          {
+            "name": "Dest Airport Code",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "ed03dd3c-2b93-5c81-9ad1-09bb64b94478",
+            "sourceColumn": "Dest Airport Code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Dest Airport",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "4445efb3-090c-548e-8c51-fd342902caf5",
+            "sourceColumn": "Dest Airport",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Dest City",
+            "dataCategory": "City",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "27f8101e-5282-526b-b4d2-4f1d326f0924",
+            "sourceColumn": "Dest City",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Dest State",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "50fce1b5-ba60-5bed-b97b-832e90d36334",
+            "sourceColumn": "Dest State",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Dest State Name",
+            "dataCategory": "StateOrProvince",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "2e82e1f1-e74c-5665-9b5f-89366b88d10e",
+            "sourceColumn": "Dest State Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Dest Country",
+            "dataCategory": "Country",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "391c6f49-697e-5899-a3c7-2f88cbd6d5d7",
+            "sourceColumn": "Dest Country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Dest Latitude",
+            "dataCategory": "Latitude",
+            "dataType": "double",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "db89535f-7a1a-5da1-af24-f7cb0a31fc6d",
+            "sourceColumn": "Dest Latitude",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Dest Longitude",
+            "dataCategory": "Longitude",
+            "dataType": "double",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "01630541-149f-5adc-8cd5-51a2d4e3b953",
+            "sourceColumn": "Dest Longitude",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Dimension",
+        "lineageTag": "9b3efc3b-50b9-54c1-868d-653f2b8baafc",
+        "partitions": [
+          {
+            "name": "Destination Airport",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Destination Airport\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Dest Airport Code\", type text},",
+                "        {\"Dest Airport\", type text},",
+                "        {\"Dest City\", type text},",
+                "        {\"Dest State\", type text},",
+                "        {\"Dest State Name\", type text},",
+                "        {\"Dest Country\", type text},",
+                "        {\"Dest Latitude\", type number},",
+                "        {\"Dest Longitude\", type number}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Date",
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "yyyy-MM-dd",
+            "isKey": true,
+            "lineageTag": "77ef3be9-627d-5379-9a94-71a8556acbec",
+            "sourceColumn": "Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Week",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "ee637f2a-57d5-5898-838f-1326a9c63691",
+            "sortByColumn": "Week No",
+            "sourceColumn": "Week",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "0",
+            "lineageTag": "39ccfca4-2e48-5761-b3f3-13fc81f49819",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Quarter",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "18c423d2-286f-5b37-b225-b441f024590c",
+            "sourceColumn": "Quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month No",
+            "dataType": "int64",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "117fbe41-b534-59c9-be2c-4265489ea10b",
+            "sourceColumn": "Month No",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "490eefe2-d2ea-56c8-810f-c657edf381d5",
+            "sortByColumn": "Month No",
+            "sourceColumn": "Month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Month Start",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "a270abfb-f76f-57aa-b05b-6e7e4a7b1f14",
+            "sourceColumn": "Month Start",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Week No",
+            "dataType": "int64",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "d2ad579d-cb22-550a-9414-dd5b4a196421",
+            "sourceColumn": "Week No",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weekday No",
+            "dataType": "int64",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "f1f96b1b-3f58-5c13-b97f-3f25e07cbc20",
+            "sourceColumn": "Weekday No",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Weekday",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "ca67ed45-d04b-5991-a4b3-d78422873f7c",
+            "sortByColumn": "Weekday No",
+            "sourceColumn": "Weekday",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Day Type",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "6c227f2c-f8ac-588b-9bb6-9f9bf9d53fa7",
+            "sourceColumn": "Day Type",
+            "summarizeBy": "none"
+          }
+        ],
+        "dataCategory": "Time",
+        "description": "Dimension",
+        "lineageTag": "9cfeb44b-d0fa-52d2-b2e0-e3216e9f9f39",
+        "partitions": [
+          {
+            "name": "Date",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Date\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Date\", type date},",
+                "        {\"Week\", type text},",
+                "        {\"Year\", Int64.Type},",
+                "        {\"Quarter\", type text},",
+                "        {\"Month No\", Int64.Type},",
+                "        {\"Month\", type text},",
+                "        {\"Month Start\", type date},",
+                "        {\"Week No\", Int64.Type},",
+                "        {\"Weekday No\", Int64.Type},",
+                "        {\"Weekday\", type text},",
+                "        {\"Day Type\", type text}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Forecast Calendar",
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "yyyy-MM-dd",
+            "lineageTag": "27e92408-e18f-55ae-9685-e87a649f0ad7",
+            "sourceColumn": "Date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Period",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "947089d1-9bfb-5e06-9217-968990c984a1",
+            "sourceColumn": "Period",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Disconnected forecast calendar",
+        "lineageTag": "2f35ed2e-aca7-5206-98b0-11cb4fed843a",
+        "partitions": [
+          {
+            "name": "Forecast Calendar",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Forecast Calendar\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Date\", type date},",
+                "        {\"Period\", type text}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Departure Time",
+        "columns": [
+          {
+            "name": "Hour",
+            "dataType": "int64",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "0",
+            "lineageTag": "182cc6f2-f7fd-57a1-a16e-d9c299b884e6",
+            "sourceColumn": "Hour",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Hour Label",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "0f859871-0a75-5f3e-a7ee-cecfcef18524",
+            "sortByColumn": "Hour",
+            "sourceColumn": "Hour Label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Day Part No",
+            "dataType": "int64",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "5c5ba2d4-c622-514a-b626-29a7fc45d8ce",
+            "sourceColumn": "Day Part No",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Day Part",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "87306f6a-ebf3-5df5-bc47-5a32266e33de",
+            "sortByColumn": "Day Part No",
+            "sourceColumn": "Day Part",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Dimension",
+        "lineageTag": "6ae97b05-3d19-59f3-aa7a-5c2368c11130",
+        "partitions": [
+          {
+            "name": "Departure Time",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Departure Time\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Hour\", Int64.Type},",
+                "        {\"Hour Label\", type text},",
+                "        {\"Day Part No\", Int64.Type},",
+                "        {\"Day Part\", type text}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Cancellation Reason",
+        "columns": [
+          {
+            "name": "Code",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "isHidden": true,
+            "lineageTag": "3e1a0d9d-d8c3-5863-b52c-45d5b4815d6e",
+            "sourceColumn": "Code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cancellation Reason",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "2c219dd6-084c-5398-acd4-1ca0780cd72d",
+            "sourceColumn": "Cancellation Reason",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Dimension",
+        "lineageTag": "eb0e5d9a-a485-5b3d-8ef1-662517341ec7",
+        "partitions": [
+          {
+            "name": "Cancellation Reason",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Cancellation Reason\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Code\", type text},",
+                "        {\"Cancellation Reason\", type text}",
+                "    }, \"en-US\"),",
+                "    Members = Table.InsertRows(Typed, Table.RowCount(Typed), {[Code=\"N/A\", #\"Cancellation Reason\"=\"Not applicable\"], [Code=\"UNKNOWN\", #\"Cancellation Reason\"=\"Unknown\"]})",
+                "in",
+                "    Members"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Delay Cause",
+        "columns": [
+          {
+            "name": "Delay Cause",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "25c9003a-1dd6-5f8c-a6a5-084363b7b693",
+            "sortByColumn": "Cause No",
+            "sourceColumn": "Delay Cause",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Cause No",
+            "dataType": "int64",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "61d98415-aebe-5a6c-903a-b6e9d9e80a26",
+            "sourceColumn": "Cause No",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Disconnected selector",
+        "lineageTag": "45f7cd17-0535-5b37-9493-520e6eaa6c06",
+        "partitions": [
+          {
+            "name": "Delay Cause",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Delay Cause\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Delay Cause\", type text},",
+                "        {\"Cause No\", Int64.Type}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Metric",
+        "columns": [
+          {
+            "name": "Metric",
+            "dataType": "string",
+            "description": "Source attribute; retained unchanged.",
+            "lineageTag": "98c1118e-1b87-5f71-ba63-6faa7bfdc7c8",
+            "sortByColumn": "Metric No",
+            "sourceColumn": "Metric",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Metric No",
+            "dataType": "int64",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "d1b1e935-88b2-5c7c-8761-6f2bcfb06603",
+            "sourceColumn": "Metric No",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Disconnected selector",
+        "lineageTag": "f4962e55-7efb-5b29-8371-b52f6e3141d6",
+        "partitions": [
+          {
+            "name": "Metric",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Metric\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Metric\", type text},",
+                "        {\"Metric No\", Int64.Type}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Delay Threshold",
+        "columns": [
+          {
+            "name": "Threshold (min)",
+            "dataType": "int64",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "0",
+            "lineageTag": "14fac3a5-a41d-57ed-8611-35bca4e2f248",
+            "sourceColumn": "Threshold (min)",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Disconnected selector",
+        "lineageTag": "ca0a3d39-9c47-5125-bd3b-a29c466047e3",
+        "partitions": [
+          {
+            "name": "Delay Threshold",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Delay Threshold\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Threshold (min)\", Int64.Type}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Top N",
+        "columns": [
+          {
+            "name": "Top N",
+            "dataType": "int64",
+            "description": "Source attribute; retained unchanged.",
+            "formatString": "0",
+            "lineageTag": "65bdb0d2-9b1f-5630-a52f-af887efde710",
+            "sourceColumn": "Top N",
+            "summarizeBy": "none"
+          }
+        ],
+        "description": "Disconnected selector",
+        "lineageTag": "4177ee92-e612-59fa-a982-b58e144355b3",
+        "partitions": [
+          {
+            "name": "Top N",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = fxReadSheet(\"Top N\"),",
+                "    Typed = Table.TransformColumnTypes(Source, {",
+                "        {\"Top N\", Int64.Type}",
+                "    }, \"en-US\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

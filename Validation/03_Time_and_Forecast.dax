@@ -1,0 +1,7 @@
+EVALUATE
+SUMMARIZECOLUMNS('Date'[Date], "Flights", [Total Flights], "Previous Day", [Previous Day Flights], "Rolling 7 Days", [Flights Rolling 7 Days], "OTP", [On-Time Performance])
+ORDER BY 'Date'[Date]
+
+EVALUATE
+SUMMARIZECOLUMNS('Forecast Calendar'[Date], "Actual", [Forecast Chart Actual], "Illustrative Baseline", [Forecast Weekday Baseline])
+ORDER BY 'Forecast Calendar'[Date]
